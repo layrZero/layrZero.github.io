@@ -6,6 +6,8 @@ slug: /products/imc/api-documentation/v1
 
 Layr0 India Market Connector exposes REST APIs under `/api/v1`.
 
+See [IMC usage and billing](../../usage-and-billing.md) for metered actions and how to pay your IMC invoice.
+
 ```http
 Hosted URL   : https://imc.layr0.org/api/v1
 ```

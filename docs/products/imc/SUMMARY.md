@@ -4,6 +4,7 @@ This section contains the product documentation for Layr0 India Market Connector
 
 * [Layr0 India Market Connector](./)
 * [Broker Setup](broker-setup-and-local-deployment.md)
+* [IMC usage and billing](./usage-and-billing.md)
 * [Python and REST API](python-sdk.md)
 * [Production brokers](connect-brokers/brokers/README.md)
 * [Integrations](trading-platform/README.md)

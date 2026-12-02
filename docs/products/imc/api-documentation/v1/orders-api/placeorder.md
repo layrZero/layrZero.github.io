@@ -2,6 +2,8 @@
 
 ## POST `/api/v1/placeorder`
 
+This endpoint is metered. See [IMC usage and billing](../../../usage-and-billing.md) for how metered actions relate to your license and invoice.
+
 
 ## Endpoint URL
 

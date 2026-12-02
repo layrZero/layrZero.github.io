@@ -12,6 +12,8 @@ Router-IMC is one product inside the Layr0 company ecosystem. Layr0 Console cont
 
 <ProductFlowExplainer />
 
+See [IMC usage and billing](./usage-and-billing.md) for metered actions, invoice payments, and signal usage in Vyapar Sanket.
+
 ## Availability
 
 Router-IMC is hosted by Layr0 as a product at `https://imc.layr0.org`. Users access the hosted product through Layr0 Console licensing, licensed email sign-in, OTP verification, license selection, broker setup, and broker session connection.
