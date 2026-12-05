@@ -35,7 +35,7 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title={siteConfig.title}
-      description="Company-wide documentation for Layr0 products, starting with Layr0 India Market Connector.">
+      description="Product guides for Vyapar Sanket and Layr0 India Market Connector.">
       <HomepageHeader />
       <main>
         <section className={styles.productBand}>

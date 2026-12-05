@@ -25,4 +25,15 @@ export const products: ProductDocsEntry[] = [
     description:
       'Layr0-hosted broker gateway for Indian market automation, REST APIs, WebSocket market data, analyzer mode, and strategy reconciliation.',
   },
+  {
+    name: 'Vyapar Sanket',
+    shortName: 'Vyapar Sanket',
+    slug: 'vyapar-sanket',
+    status: 'available',
+    docsPath: '/docs/products/vyapar-sanket',
+    productHost: 'https://vyaparsanket.layr0.org',
+    productHostStatus: 'Android app',
+    sourceRepoPath: 'Indian-crossTrader',
+    description: 'Find research channels and manage Research360 and partner topics in the Vyapar Sanket Android app.',
+  },
 ];

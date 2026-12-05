@@ -22,6 +22,15 @@ const sidebars: SidebarsConfig = {
     'products/README',
     {
       type: 'category',
+      label: 'Vyapar Sanket',
+      link: {type: 'doc', id: 'products/vyapar-sanket/README'},
+      items: [
+        'products/vyapar-sanket/find-a-research-analyst',
+        'products/vyapar-sanket/subscribe-to-a-research-channel',
+      ],
+    },
+    {
+      type: 'category',
       label: 'India Market Connector',
       link: {
         type: 'doc',

@@ -35,8 +35,8 @@ const FeatureList: FeatureItem[] = [
     Svg: require('@site/static/img/undraw_docusaurus_react.svg').default,
     description: (
       <>
-        The docs site is ready for future Layr0 products without making the
-        India Market Connector section carry company-wide responsibilities.
+        Find Vyapar Sanket app walkthroughs and India Market Connector API
+        and integration references in their product sections.
       </>
     ),
   },
