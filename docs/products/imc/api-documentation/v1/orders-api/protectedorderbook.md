@@ -38,6 +38,8 @@ Authentication: apikey JSON; identity checked in route/service. Send a JSON obje
 
 ### Python SDK
 
+Inspect the entry and exit legs independently. Keep any CLOSE evidence private. [Python walkthrough](../../../python-sdk.md) Replace the example version and ID with a fresh Analyze snapshot and a saved ID for this operation.
+
 ```python
 from layr0_imc import api
 

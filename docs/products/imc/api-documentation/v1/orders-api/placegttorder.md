@@ -63,6 +63,8 @@ The following table/example is the legacy SINGLE/OCO contract for eligible non-D
 
 ### Python SDK
 
+Save the trigger identifier. A registered trigger is not an executed order. [Python walkthrough](../../../python-sdk.md) Replace the example version and ID with a fresh Analyze snapshot and a saved ID for this operation.
+
 ```python
 from layr0_imc import api
 

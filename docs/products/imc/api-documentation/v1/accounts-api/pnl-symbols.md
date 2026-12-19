@@ -28,6 +28,8 @@ Authentication: apikey JSON; identity checked in route/service. Send a JSON obje
 
 ### Python SDK
 
+Compare the returned symbols with the period being reviewed. [Python walkthrough](../../../python-sdk.md)
+
 ```python
 from layr0_imc import api
 

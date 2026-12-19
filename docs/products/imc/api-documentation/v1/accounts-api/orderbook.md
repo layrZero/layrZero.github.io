@@ -9,6 +9,19 @@ See [authorization, usage and retry rules](../execution-and-usage.md).
 ## POST `/api/v1/orderbook`
 
 
+## Python SDK
+
+Find your order by its returned ID. Check status and filled quantity before any change. [Python walkthrough](../../../python-sdk.md)
+
+```python
+from getpass import getpass
+from layr0_imc import api
+
+client = api(api_key=getpass("IMC key: "), host="https://imc.layr0.org")
+result = client.orderbook()
+print(result)
+```
+
 ## Endpoint URL
 
 This API Function fetches the Orderbook details from the broker with basic orderbook statistics

@@ -13,6 +13,35 @@ See [authorization, usage and retry rules](../execution-and-usage.md).
 
 After a successful close request, callers should verify exposure with `POST /api/v1/positionsopen`. A `positionsopen` response with `quantity = 0` is zero-exposure proof. A `closeposition` response with `NO_STRATEGY_EXPOSURE` is also zero-exposure proof.
 
+## Python SDK
+
+This is a bulk exit. Check the account and all positions first. Reconcile each symbol afterwards with positionsopen. Use a dedicated Analyze account. The extra analyzer check may count toward usage. [Python walkthrough](../../../python-sdk.md)
+
+```python
+from getpass import getpass
+from layr0_imc import api
+
+client = api(api_key=getpass("IMC key: "), host="https://imc.layr0.org")
+snapshot = client.analyzerstatus()
+if (snapshot.get("status") != "success"
+        or snapshot.get("mode") != "analyze"
+        or snapshot.get("balance_type") != "sandbox"
+        or type(snapshot.get("mode_version")) is not int):
+    raise SystemExit("Select Analyze and refresh the broker session")
+client.set_mode_context(
+    expected_mode="analyze", expected_balance_type="sandbox",
+    expected_mode_version=snapshot["mode_version"],
+)
+request_id = input("Saved request ID for this operation: ").strip()
+if not request_id:
+    raise SystemExit("Save a unique ID before continuing")
+result = client.closeposition(
+    request_id=request_id,
+    strategy="Tutorial",
+)
+print(result)
+```
+
 ## Endpoint URL
 
 ```

@@ -9,6 +9,19 @@ See [authorization, usage and retry rules](../execution-and-usage.md).
 ## POST `/api/v1/tradebook`
 
 
+## Python SDK
+
+Group fills by order ID to reconcile partial executions. [Python walkthrough](../../../python-sdk.md)
+
+```python
+from getpass import getpass
+from layr0_imc import api
+
+client = api(api_key=getpass("IMC key: "), host="https://imc.layr0.org")
+result = client.tradebook()
+print(result)
+```
+
 ## Endpoint URL
 
 This API Function fetches the TradeBook details from the broker

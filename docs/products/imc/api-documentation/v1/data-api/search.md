@@ -328,3 +328,19 @@ This will return all symbols matching "RELIANCE" across all exchanges.
 3. **Token Retrieval**: Get the instrument token required for other API calls
 4. **Lot Size Information**: Retrieve lot sizes for F\&O instruments
 5. **Exchange Validation**: Verify if a symbol is available on a specific exchange
+
+## Python SDK
+
+Choose an exact exchange and trading symbol from the matches before requesting a quote. [Python walkthrough](../../../python-sdk.md)
+
+```python
+from getpass import getpass
+from layr0_imc import api
+
+client = api(api_key=getpass("IMC key: "), host="https://imc.layr0.org")
+result = client.search(
+    query="RELIANCE",
+    exchange="NSE",
+)
+print(result)
+```

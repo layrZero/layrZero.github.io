@@ -34,6 +34,8 @@ Authentication: apikey JSON; identity checked in route/service. Send a JSON obje
 
 ### Python SDK
 
+Use the same underlying and expiry as the option chain you are comparing. [Python walkthrough](../../../python-sdk.md)
+
 ```python
 from layr0_imc import api
 

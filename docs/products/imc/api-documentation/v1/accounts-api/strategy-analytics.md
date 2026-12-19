@@ -34,6 +34,8 @@ X-Layr0-Api-Key: YOUR_BROKER_IMC_KEY
 
 ### Python SDK
 
+Choose a date range and status that match your strategy activity. [Python walkthrough](../../../python-sdk.md)
+
 ```python
 from layr0_imc import api
 

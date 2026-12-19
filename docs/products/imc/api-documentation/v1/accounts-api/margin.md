@@ -83,6 +83,8 @@ Use the same mode snapshot as above. The flag belongs beside `positions`, outsid
 
 ### Python SDK
 
+Compare the estimated requirement with available funds. No order is submitted. [Python walkthrough](../../../python-sdk.md) Replace the example version and ID with a fresh Analyze snapshot and a saved ID for this operation.
+
 ```python
 from layr0_imc import api
 

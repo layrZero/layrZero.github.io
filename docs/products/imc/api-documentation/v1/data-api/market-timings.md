@@ -30,6 +30,8 @@ Authentication: apikey schema-required; calendar service does not verify identit
 
 ### Python SDK
 
+Use a trading date and select the relevant exchange session. [Python walkthrough](../../../python-sdk.md)
+
 ```python
 from layr0_imc import api
 

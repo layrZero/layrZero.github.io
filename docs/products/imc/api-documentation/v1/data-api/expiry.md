@@ -282,3 +282,20 @@ This API endpoint is subject to rate limiting. The default rate limit is 10 requ
 * Consider time to expiry when selecting contracts
 * Use the chronologically sorted expiry dates for time-based analysis
 * Validate the symbol format according to IMC symbol conventions before making API calls
+
+## Python SDK
+
+Use a returned expiry to select an option contract instead of guessing its date. [Python walkthrough](../../../python-sdk.md)
+
+```python
+from getpass import getpass
+from layr0_imc import api
+
+client = api(api_key=getpass("IMC key: "), host="https://imc.layr0.org")
+result = client.expiry(
+    symbol="NIFTY",
+    exchange="NFO",
+    instrumenttype="options",
+)
+print(result)
+```

@@ -40,6 +40,8 @@ Authentication: apikey JSON; identity checked in route/service. Send a JSON obje
 
 ### Python SDK
 
+Recover only after checking broker records. Preserve the original identifiers. [Python walkthrough](../../../python-sdk.md) Replace the example version and ID with a fresh Analyze snapshot and a saved ID for this operation.
+
 ```python
 from layr0_imc import api
 

@@ -30,6 +30,8 @@ Authentication: apikey schema-required; calendar service does not verify identit
 
 ### Python SDK
 
+Choose a calendar year and check the dates before scheduling a job. [Python walkthrough](../../../python-sdk.md)
+
 ```python
 from layr0_imc import api
 

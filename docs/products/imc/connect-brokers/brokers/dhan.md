@@ -1,15 +1,40 @@
 # Dhan
 
-Dhan is enabled for production registration, replacing Angel One. Production slug: `dhan`. Protected-order APIs are available in IMC.
+## 1. Start in Layr0 Console
 
-## Credential setup
+1. Sign in to [Layr0 Console](https://layr0.org/console/). Open Router IMC and select your active IndianDomestic license.
+2. Open [Live IMC](https://imc.layr0.org), sign in with the licensed email, verify the OTP and choose that license.
+3. In **Brokers → Add Broker Credentials**, select **Dhan**. If it is already configured, edit the saved entry. Keep this screen open.
 
-1. Sign in to the licensed IMC account and choose Dhan in Broker Setup.
-2. Configure the Dhan application ID and application secret for the consent login. IMC accepts the API-key setting as `client_id:::app_id`; the secret is `app_secret`.
-3. Use the callback URL and static IP shown by IMC in the Dhan application configuration. Do not substitute a token for the application secret.
-4. Complete Dhan consent login. IMC generates consent, opens Dhan login and consumes the callback token for broker authentication.
-5. Generate/copy the Dhan-bound **IMC API key**. Python/REST examples use this key, not the Dhan broker token.
-6. Check mode/version metadata and [DDPI status](../../api-documentation/v1/accounts-api/ddpi-status.md) before delivery protection. Refresh broker authentication when needed.
+| Hosted Live setting | Value |
+| --- | --- |
+| Callback URL | `https://imc.layr0.org/dhan/callback` |
+| Static IP (SEBI) | `138.2.67.17` |
+
+Compare both values with the selected broker in IMC. If they differ, confirm the deployment before continuing. Register the hosted IP only where the broker permits this connection.
+
+## 2. Configure the broker app
+
+1. Sign in to [Dhan Web](https://web.dhan.co/) and open DhanHQ API. Record your trading account’s Client ID.
+2. Use the API key and secret workflow for a redirect-based application. Register the callback above as the redirect and configure the static IP for order access where required.
+3. Save the app and copy its App ID and secret. IMC uses Dhan consent login. A daily access token cannot replace the secret.
+
+## 3. Connect the account
+
+Return to IMC and enter each value separately.
+
+| IMC field | Value from Dhan |
+| --- | --- |
+| Client ID | Dhan account client ID |
+| App ID / API Key | App ID from DhanHQ |
+| API Secret | Matching app secret |
+
+1. Use **Add another broker** to save and stay on this page, or **Update broker** when editing. Confirm the **Configured** badge.
+2. Select **Continue to Broker Login**, choose Dhan and complete login and consent on the broker’s site.
+3. After the redirect, verify the session is connected. Saved credentials alone do not confirm login.
+4. Open **API Keys** and generate or copy the IMC key for this broker and license. Use that key in the [Python connection check](../../python-sdk.md). Keep the broker secret out of your script.
+
+If consent fails, check the Client ID and App ID belong to the same account. Enter them in separate fields.
 
 ## Order capabilities
 

@@ -36,6 +36,8 @@ Authorization: YOUR_APPLICATION_AUTHORIZATION
 
 ### Python SDK
 
+Only authorized applications can discover brokers. An ordinary IMC key alone is insufficient. [Python walkthrough](../../../python-sdk.md)
+
 ```python
 from layr0_imc import api
 

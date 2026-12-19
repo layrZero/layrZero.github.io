@@ -9,6 +9,19 @@ See [authorization, usage and retry rules](../execution-and-usage.md).
 ## POST `/api/v1/positionbook`
 
 
+## Python SDK
+
+Review open quantities by exchange, product and symbol before preparing an exit. [Python walkthrough](../../../python-sdk.md)
+
+```python
+from getpass import getpass
+from layr0_imc import api
+
+client = api(api_key=getpass("IMC key: "), host="https://imc.layr0.org")
+result = client.positionbook()
+print(result)
+```
+
 ## Endpoint URL
 
 This API Function fetches the PositionBook details from the broker

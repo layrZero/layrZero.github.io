@@ -64,6 +64,8 @@ Authentication: apikey JSON; identity checked in route/service. Send a JSON obje
 
 ### Python SDK
 
+Save the protection ID and read the protected book before assuming exits are active. [Python walkthrough](../../../python-sdk.md) Replace the example version and ID with a fresh Analyze snapshot and a saved ID for this operation.
+
 ```python
 from layr0_imc import api
 

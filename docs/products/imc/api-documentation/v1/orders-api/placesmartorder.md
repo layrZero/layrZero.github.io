@@ -13,6 +13,41 @@ Place Order Smartly by analyzing the current open position. It matches the Posit
 
 
 
+## Python SDK
+
+Compare current exposure with the target before calling. A target of one differs from adding one to an existing position. Use a dedicated Analyze account. The extra analyzer check may count toward usage. [Python walkthrough](../../../python-sdk.md)
+
+```python
+from getpass import getpass
+from layr0_imc import api
+
+client = api(api_key=getpass("IMC key: "), host="https://imc.layr0.org")
+snapshot = client.analyzerstatus()
+if (snapshot.get("status") != "success"
+        or snapshot.get("mode") != "analyze"
+        or snapshot.get("balance_type") != "sandbox"
+        or type(snapshot.get("mode_version")) is not int):
+    raise SystemExit("Select Analyze and refresh the broker session")
+client.set_mode_context(
+    expected_mode="analyze", expected_balance_type="sandbox",
+    expected_mode_version=snapshot["mode_version"],
+)
+request_id = input("Saved request ID for this operation: ").strip()
+if not request_id:
+    raise SystemExit("Save a unique ID before continuing")
+result = client.placesmartorder(
+    request_id=request_id,
+    strategy="Tutorial",
+    symbol="RELIANCE",
+    exchange="NSE",
+    action="BUY",
+    product="MIS",
+    quantity=1,
+    position_size=1,
+)
+print(result)
+```
+
 ## Endpoint URL
 
 ```http

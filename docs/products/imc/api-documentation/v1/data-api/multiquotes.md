@@ -37,6 +37,8 @@ Authentication: apikey JSON; identity checked in route/service. Send a JSON obje
 
 ### Python SDK
 
+Match each result to its own exchange and symbol and handle failed rows separately. [Python walkthrough](../../../python-sdk.md)
+
 ```python
 from layr0_imc import api
 

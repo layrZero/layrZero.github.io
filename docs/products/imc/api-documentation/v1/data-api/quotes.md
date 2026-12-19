@@ -7,6 +7,22 @@ See [authorization, usage and retry rules](../execution-and-usage.md).
 ## POST `/api/v1/quotes`
 
 
+## Python SDK
+
+Read data.ltp only after success. A quote is a market observation, not an execution price. [Python walkthrough](../../../python-sdk.md)
+
+```python
+from getpass import getpass
+from layr0_imc import api
+
+client = api(api_key=getpass("IMC key: "), host="https://imc.layr0.org")
+result = client.quotes(
+    symbol="RELIANCE",
+    exchange="NSE",
+)
+print(result)
+```
+
 ## Endpoint URL
 
 This API Function fetches Quotes from the Broker

@@ -10,6 +10,41 @@ See [authorization, usage and retry rules](../execution-and-usage.md).
 
 
 
+## Python SDK
+
+Simulate a single share. Save the returned order ID for orderstatus. Acceptance alone does not prove a fill. Use a dedicated Analyze account. The extra analyzer check may count toward usage. [Python walkthrough](../../../python-sdk.md)
+
+```python
+from getpass import getpass
+from layr0_imc import api
+
+client = api(api_key=getpass("IMC key: "), host="https://imc.layr0.org")
+snapshot = client.analyzerstatus()
+if (snapshot.get("status") != "success"
+        or snapshot.get("mode") != "analyze"
+        or snapshot.get("balance_type") != "sandbox"
+        or type(snapshot.get("mode_version")) is not int):
+    raise SystemExit("Select Analyze and refresh the broker session")
+client.set_mode_context(
+    expected_mode="analyze", expected_balance_type="sandbox",
+    expected_mode_version=snapshot["mode_version"],
+)
+request_id = input("Saved request ID for this operation: ").strip()
+if not request_id:
+    raise SystemExit("Save a unique ID before continuing")
+result = client.placeorder(
+    request_id=request_id,
+    strategy="Tutorial",
+    symbol="RELIANCE",
+    exchange="NSE",
+    action="BUY",
+    product="MIS",
+    quantity=1,
+    price_type="MARKET",
+)
+print(result)
+```
+
 ## Endpoint URL
 
 This API Function Place Orders to the Broker

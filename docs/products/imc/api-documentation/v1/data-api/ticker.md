@@ -9,6 +9,25 @@ See [authorization, usage and retry rules](../execution-and-usage.md).
 ## GET `/api/v1/ticker/<string:symbol>`
 
 
+## Python SDK
+
+The SDK constructs NSE:RELIANCE and maps dates to from and to. Keep the authenticated query URL out of logs. [Python walkthrough](../../../python-sdk.md)
+
+```python
+from getpass import getpass
+from layr0_imc import api
+
+client = api(api_key=getpass("IMC key: "), host="https://imc.layr0.org")
+result = client.ticker(
+    symbol="RELIANCE",
+    exchange="NSE",
+    interval="D",
+    start_date="2026-01-05",
+    end_date="2026-01-09",
+)
+print(result)
+```
+
 ## Endpoint URL
 
 The  Ticker  API provides historical price data for stocks in customizable time windows. It allows you to fetch OHLCV (Open, High, Low, Close, Volume) data for any stock with flexible interval options.

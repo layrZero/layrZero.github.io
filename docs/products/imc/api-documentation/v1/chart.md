@@ -26,6 +26,8 @@ GET /api/v1/chart?apikey=YOUR_BROKER_IMC_KEY
 
 ### Python SDK
 
+Compare GET with POST below. Check the returned chart settings after a change. [Python walkthrough](../../python-sdk.md)
+
 ```python
 from layr0_imc import api
 

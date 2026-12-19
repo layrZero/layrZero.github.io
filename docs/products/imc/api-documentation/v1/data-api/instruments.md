@@ -28,6 +28,8 @@ GET /api/v1/instruments?apikey=YOUR_BROKER_IMC_KEY&exchange=NSE
 
 ### Python SDK
 
+Filter by exchange before searching a large instrument list. [Python walkthrough](../../../python-sdk.md)
+
 ```python
 from layr0_imc import api
 

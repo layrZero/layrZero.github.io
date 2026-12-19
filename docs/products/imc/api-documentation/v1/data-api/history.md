@@ -7,6 +7,25 @@ See [authorization, usage and retry rules](../execution-and-usage.md).
 ## POST `/api/v1/history`
 
 
+## Python SDK
+
+Request daily candles for a completed week. Check for empty data before selecting the last row. [Python walkthrough](../../../python-sdk.md)
+
+```python
+from getpass import getpass
+from layr0_imc import api
+
+client = api(api_key=getpass("IMC key: "), host="https://imc.layr0.org")
+result = client.history(
+    symbol="RELIANCE",
+    exchange="NSE",
+    interval="D",
+    start_date="2026-01-05",
+    end_date="2026-01-09",
+)
+print(result)
+```
+
 ## Endpoint URL
 
 This API Function to fetch historical data from the Broker

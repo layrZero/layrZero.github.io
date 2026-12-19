@@ -7,6 +7,19 @@ See [authorization, usage and retry rules](../execution-and-usage.md).
 ## POST `/api/v1/funds`
 
 
+## Python SDK
+
+Read availablecash from data after checking success. It can be a decimal string. [Python walkthrough](../../../python-sdk.md)
+
+```python
+from getpass import getpass
+from layr0_imc import api
+
+client = api(api_key=getpass("IMC key: "), host="https://imc.layr0.org")
+result = client.funds()
+print(result)
+```
+
 ## Endpoint URL
 
 This API Function Fetches Funds and Margin Details of the Connected Trading Account
@@ -55,23 +68,6 @@ Hosted URL   :  POST https://imc.layr0.org/api/v1/funds
 
 
 
-## Response Fields
+## Response fields
 
-| Field   | Type  | Description                              |
-| ------- | ----- | ---------------------------------------- |
-| seconds | array | List of supported second-based intervals |
-| minutes | array | List of supported minute-based intervals |
-| hours   | array | List of supported hour-based intervals   |
-| days    | array | List of supported daily intervals        |
-| weeks   | array | List of supported weekly intervals       |
-| months  | array | List of supported monthly intervals      |
-
-
-
-## Notes
-
-
-
-1. Always check supported intervals first using the intervals API
-2. Use exact interval strings from intervals API response
-3. All timestamps are in Unix epoch format
+Check `status` before reading `data`. The sample shows `availablecash`, `collateral`, realized and unrealized mark-to-market amounts (`m2mrealized`, `m2munrealized`) and `utiliseddebits`. Preserve decimal precision when converting strings.

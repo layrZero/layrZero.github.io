@@ -7,9 +7,22 @@ See [authorization, usage and retry rules](../execution-and-usage.md).
 ## POST `/api/v1/analyzer`
 
 
+## Python SDK
+
+Check the broker, mode, balance type and version before preparing an order. [Python walkthrough](../../../python-sdk.md)
+
+```python
+from getpass import getpass
+from layr0_imc import api
+
+client = api(api_key=getpass("IMC key: "), host="https://imc.layr0.org")
+result = client.analyzerstatus()
+print(result)
+```
+
 ## Endpoint URL
 
-This API Function fetches the stock holdings details from the broker
+Read the current trading mode for this broker key.
 
 ```http
 Hosted URL   :  POST https://imc.layr0.org/api/v1/analyzer
@@ -61,8 +74,4 @@ Hosted URL   :  POST https://imc.layr0.org/api/v1/analyzer
 
 ### Notes
 
-* **Live Mode**: When `analyze_mode` is `false`, all API calls execute actual broker operations
-* **Analyze Mode**: When `analyze_mode` is `true`, all API calls return simulated responses without executing real trades
-* The `total_logs` field shows the cumulative count of all analyzer mode operations logged in the system
-* This endpoint is useful for checking the current mode before executing trading operations
-* Rate limited to 10 requests per second per API key
+Check the returned mode before trading. Analyze simulates orders but may still use broker market data and consume usage. A refused switch leaves the prior mode in effect.

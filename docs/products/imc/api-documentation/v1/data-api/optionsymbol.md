@@ -40,6 +40,8 @@ Authentication: apikey JSON; identity checked in route/service. Send a JSON obje
 
 ### Python SDK
 
+Use the resolved contract in quotes to check that you selected the correct series. [Python walkthrough](../../../python-sdk.md)
+
 ```python
 from layr0_imc import api
 

@@ -7,6 +7,22 @@ See [authorization, usage and retry rules](../execution-and-usage.md).
 ## POST `/api/v1/depth`
 
 
+## Python SDK
+
+Inspect bid and ask levels separately. An empty side has no displayed liquidity. [Python walkthrough](../../../python-sdk.md)
+
+```python
+from getpass import getpass
+from layr0_imc import api
+
+client = api(api_key=getpass("IMC key: "), host="https://imc.layr0.org")
+result = client.depth(
+    symbol="RELIANCE",
+    exchange="NSE",
+)
+print(result)
+```
+
 ## Endpoint URL
 
 This API Function get Market Depth from the Broker

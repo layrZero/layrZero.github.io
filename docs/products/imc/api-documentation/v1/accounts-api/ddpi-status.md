@@ -15,6 +15,8 @@ POST `/api/v1/ddpistatus` is the only public DDPI route. The supplied IMC API ke
 {"apikey": "YOUR_BROKER_IMC_KEY"}
 ```
 
+Verify the current account and check the returned evidence before relying on delivery authorization. [Python walkthrough](../../../python-sdk.md)
+
 ```python
 from layr0_imc import api
 client = api(api_key="YOUR_BROKER_IMC_KEY", host="https://YOUR_IMC_HOST")

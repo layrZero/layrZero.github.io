@@ -9,6 +9,36 @@ See [authorization, usage and retry rules](../execution-and-usage.md).
 ## POST `/api/v1/basketorder`
 
 
+## Python SDK
+
+Check each result separately. A successful leg does not mean the whole basket filled. Use a dedicated Analyze account. The extra analyzer check may count toward usage. [Python walkthrough](../../../python-sdk.md)
+
+```python
+from getpass import getpass
+from layr0_imc import api
+
+client = api(api_key=getpass("IMC key: "), host="https://imc.layr0.org")
+snapshot = client.analyzerstatus()
+if (snapshot.get("status") != "success"
+        or snapshot.get("mode") != "analyze"
+        or snapshot.get("balance_type") != "sandbox"
+        or type(snapshot.get("mode_version")) is not int):
+    raise SystemExit("Select Analyze and refresh the broker session")
+client.set_mode_context(
+    expected_mode="analyze", expected_balance_type="sandbox",
+    expected_mode_version=snapshot["mode_version"],
+)
+request_id = input("Saved request ID for this operation: ").strip()
+if not request_id:
+    raise SystemExit("Save a unique ID before continuing")
+result = client.basketorder(
+    request_id=request_id,
+    strategy="Tutorial",
+    orders=[dict(symbol="RELIANCE", exchange="NSE", action="BUY", quantity=1, product="MIS", pricetype="MARKET")],
+)
+print(result)
+```
+
 ## Endpoint URL
 
 This API Function Place Basket Orders to the Broker

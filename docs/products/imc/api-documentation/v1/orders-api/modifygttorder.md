@@ -64,6 +64,8 @@ The following table/example is the legacy SINGLE/OCO contract for eligible non-D
 
 ### Python SDK
 
+Copy an active trigger ID and compare the new trigger with the current market. [Python walkthrough](../../../python-sdk.md) Replace the example version and ID with a fresh Analyze snapshot and a saved ID for this operation.
+
 ```python
 from layr0_imc import api
 

@@ -9,6 +9,43 @@ See [authorization, usage and retry rules](../execution-and-usage.md).
 ## POST `/api/v1/modifyorder`
 
 
+## Python SDK
+
+Replace the example values with those of a pending sandbox order. Verify remaining quantity before changing the limit. Use a dedicated Analyze account. The extra analyzer check may count toward usage. [Python walkthrough](../../../python-sdk.md)
+
+```python
+from getpass import getpass
+from layr0_imc import api
+
+client = api(api_key=getpass("IMC key: "), host="https://imc.layr0.org")
+snapshot = client.analyzerstatus()
+if (snapshot.get("status") != "success"
+        or snapshot.get("mode") != "analyze"
+        or snapshot.get("balance_type") != "sandbox"
+        or type(snapshot.get("mode_version")) is not int):
+    raise SystemExit("Select Analyze and refresh the broker session")
+client.set_mode_context(
+    expected_mode="analyze", expected_balance_type="sandbox",
+    expected_mode_version=snapshot["mode_version"],
+)
+request_id = input("Saved request ID for this operation: ").strip()
+if not request_id:
+    raise SystemExit("Save a unique ID before continuing")
+result = client.modifyorder(
+    request_id=request_id,
+    strategy="Tutorial",
+    order_id="PENDING_ORDER_ID",
+    symbol="RELIANCE",
+    exchange="NSE",
+    action="BUY",
+    product="MIS",
+    quantity=1,
+    price_type="LIMIT",
+    price=1200,
+)
+print(result)
+```
+
 ## Endpoint URL
 
 ```http

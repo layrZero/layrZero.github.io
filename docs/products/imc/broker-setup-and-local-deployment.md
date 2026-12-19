@@ -2,6 +2,8 @@
 
 Connect a broker account to the hosted Router-IMC product and prepare it for licensed API, webhook, and dashboard workflows.
 
+[Find your Live callback URL, static IP and broker instructions](./connect-brokers/brokers/README.md).
+
 ## Product Access
 
 1. Open Layr0 Console and enable access for the Router-IMC product.

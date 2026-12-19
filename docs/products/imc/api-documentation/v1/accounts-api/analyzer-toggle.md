@@ -7,9 +7,22 @@ See [authorization, usage and retry rules](../execution-and-usage.md).
 ## POST `/api/v1/analyzer/toggle`
 
 
+## Python SDK
+
+This changes the broker mode. Request Analyze only on a test account. Read analyzerstatus again and discard any old mode snapshot. [Python walkthrough](../../../python-sdk.md)
+
+```python
+from getpass import getpass
+from layr0_imc import api
+
+client = api(api_key=getpass("IMC key: "), host="https://imc.layr0.org")
+result = client.analyzertoggle(mode=True)
+print(result)
+```
+
 ## Endpoint URL
 
-This API Function fetches the stock holdings details from the broker
+Request a mode change for this broker key.
 
 ```http
 Hosted URL   :  POST https://imc.layr0.org/api/v1/analyzer/toggle
@@ -34,9 +47,9 @@ Hosted URL   :  POST https://imc.layr0.org/api/v1/analyzer/toggle
 ```json
 {
   "data": {
-    "analyze_mode": false,
-    "message": "Analyzer mode switched to live",
-    "mode": "live",
+    "analyze_mode": true,
+    "message": "Analyzer mode switched to analyze",
+    "mode": "analyze",
     "total_logs": 2
   },
   "status": "success"
@@ -65,10 +78,4 @@ Hosted URL   :  POST https://imc.layr0.org/api/v1/analyzer/toggle
 
 ### Notes
 
-* **Live Mode (`mode: false`)**: All API calls execute actual broker operations and real trades
-* **Analyze Mode (`mode: true`)**: All API calls return simulated responses without executing real trades
-* The mode change is applied immediately and affects all subsequent API calls
-* Use this endpoint to switch between testing (analyze) and production (live) environments
-* The `total_logs` field shows the cumulative count of all analyzer mode operations
-* Rate limited to 10 requests per second per API key
-* **Important**: Always verify the current mode before executing trading operations to avoid unintended live trades
+Check the returned mode before trading. Analyze simulates orders but may still use broker market data and consume usage. A refused switch leaves the prior mode in effect.

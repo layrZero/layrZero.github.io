@@ -2,17 +2,17 @@
 slug: /products/imc/connect-brokers/brokers
 ---
 
-# Production Brokers
+# Connect a broker
 
-Router-IMC production registration is restricted by `VALID_BROKERS` to the
-four brokers below. Installed development adapters are not public production
-support and are intentionally excluded from this site.
+Sign in to [Layr0 Console](https://layr0.org/console/) and select your IMC license. Open [hosted IMC](https://imc.layr0.org), verify your email and select the same license. Choose a guide to see each credential and login step.
 
-1. [Dhan](./dhan.md)
-2. [Fyers](./fyers.md)
-3. [Upstox](./upstox.md)
-4. [Zerodha](./zerodha.md)
+The Live static IP is `138.2.67.17`. Check it against **Static IP (SEBI)** before registering it. Local deployments use their own host and outbound IP.
 
-Before registering a broker, activate the Router-IMC product in Layr0 Console,
-complete the licensed sign-in flow, and use the callback/static-IP values shown
-by the IMC broker setup screen.
+| Guide | Live callback URL | Video |
+| --- | --- | --- |
+| [Dhan](./dhan.md) | `https://imc.layr0.org/dhan/callback` | Written instructions |
+| [Fyers](./fyers.md) | `https://imc.layr0.org/fyers/callback` | [Watch](https://www.youtube.com/watch?v=6AX6DnkHp4o) |
+| [Upstox](./upstox.md) | `https://imc.layr0.org/upstox/callback` | [Watch](https://www.youtube.com/watch?v=-tfhSbrqRQ0) |
+| [Zerodha](./zerodha.md) | `https://imc.layr0.org/zerodha/callback` | [Watch](https://www.youtube.com/watch?v=zOK8EYgVqRw) |
+
+Use the broker credentials in IMC. Use the separate IMC key in your [Python program](../../python-sdk.md).

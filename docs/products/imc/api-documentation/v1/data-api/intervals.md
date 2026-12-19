@@ -7,6 +7,19 @@ See [authorization, usage and retry rules](../execution-and-usage.md).
 ## POST `/api/v1/intervals`
 
 
+## Python SDK
+
+Copy an exact supported interval into history. Preserve its capitalization. [Python walkthrough](../../../python-sdk.md)
+
+```python
+from getpass import getpass
+from layr0_imc import api
+
+client = api(api_key=getpass("IMC key: "), host="https://imc.layr0.org")
+result = client.intervals()
+print(result)
+```
+
 ## Endpoint URL
 
 This API Function responds with supported broker timeframe interval for fetching historical data
