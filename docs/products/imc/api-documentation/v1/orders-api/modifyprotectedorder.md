@@ -1,5 +1,11 @@
 # Modify protected order
 
+**Usage.** Management or reconciliation. No usage unit. Access still requires the applicable identity, mode and ownership checks.
+
+Use the original protected order and binding. A protection adjustment cannot serve as a new entry or increase exposure. Check verified remaining quantity and the resulting protection state.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 Modify the linked exit protection of an existing protected workflow. Broker restrictions and lifecycle state determine eligibility.
 
 Offline source contract; this page is not a production deployment announcement. Replace symbols, expiries, quantities and mode snapshots with current account evidence before use.
@@ -89,7 +95,6 @@ Schema errors use 400. Authentication and broker-session failures retain endpoin
 
 ### Modes, capabilities and usage
 
-Requires current mode metadata and a saved request_id. One top-level mode lease fences the operation; placement separately persists durable business identity. Do not replace a saved placement ID or change its payload to retry an unknown submission. Acknowledgement, trigger acceptance, a missing order, or zero exposure is not fill evidence. Production registration in source is limited to Dhan, Upstox, Zerodha and FYERS; eligible workflows depend on broker capabilities and account authorization. Dhan uses explicit SUPER intent; Upstox uses its native composite workflow; unsupported capabilities remain errors. See [protected-order workflow](./protected-orders.md), [Dhan Super](./dhan-super-orders.md), and [DDPI authorization](../accounts-api/ddpi-status.md). This route applies track_api_usage; reconcile ambiguous outcomes before any further trading action.
+Requires current mode metadata and a saved request_id. One top-level mode lease fences the operation; placement separately persists durable business identity. Do not replace a saved placement ID or change its payload to retry an unknown submission. Acknowledgement, trigger acceptance, a missing order, or zero exposure is not fill evidence. Production registration in source is limited to Dhan, Upstox, Zerodha and FYERS; eligible workflows depend on broker capabilities and account authorization. Dhan uses explicit SUPER intent; Upstox uses its native composite workflow; unsupported capabilities remain errors. See [protected-order workflow](./protected-orders.md), [Dhan Super](./dhan-super-orders.md), and [DDPI authorization](../accounts-api/ddpi-status.md). Reconcile uncertain outcomes before another trading action.
 
 Source handler: `restx_api.protected_orders.ModifyProtectedOrder.post`. Source services: `services.protected_order_service.modify_protected_order`.
-

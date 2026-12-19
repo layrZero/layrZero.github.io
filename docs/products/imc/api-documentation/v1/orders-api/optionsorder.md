@@ -1,5 +1,11 @@
 # Options order
 
+**Usage.** Entry or modification. At most one usage unit per accepted parent request. A verified reduction follows the management rules. For an exposure increase on an RA license, send the published signal ID in `X-Layr0-Signal-Id`.
+
+With licensed target sizing, IMC compares signed `position_size` with verified strategy fills and account inventory. An unchanged target places no order and consumes no unit. A decrease requires management permission and a second position read. An increase must match the resolved instrument and actual direction. Close before reversing. Refresh evidence after `TARGET_POSITION_CHANGED` or `TARGET_POSITION_UNVERIFIED`.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 Resolve an option contract and submit a smart order, optionally split into smaller orders. This is a trading operation.
 
 Offline source contract; this page is not a production deployment announcement. Replace symbols, expiries, quantities and mode snapshots with current account evidence before use.
@@ -103,7 +109,6 @@ Schema errors use 400. Authentication and broker-session failures retain endpoin
 
 ### Modes, capabilities and usage
 
-Requires current mode metadata and one service-owned parent lease, which remains active through child execution and splitting. Child requests retain broker identity and mode preconditions. Non-split results contain orderid and resolved symbol details; split results contain results with individual statuses. Semi-auto approval and smart position sizing remain applicable. Preserve partial failures and reconcile unknown outcomes before further orders. Usage is recorded through the established child order execution policy; this route has no additional usage-recording decorator.
+Requires current mode metadata and one service-owned parent lease, which remains active through child execution and splitting. Child requests retain broker identity and mode preconditions. Non-split results contain orderid and resolved symbol details; split results contain results with individual statuses. Semi-auto approval and smart position sizing remain applicable. Preserve partial failures and reconcile unknown outcomes before further orders. The parent service owns accounting, including split children.
 
 Source handler: `restx_api.options_order.OptionsOrder.post`. Source services: `services.place_options_order_service.place_options_order`.
-

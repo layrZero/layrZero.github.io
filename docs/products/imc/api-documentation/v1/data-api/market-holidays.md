@@ -1,5 +1,9 @@
 # Market holidays
 
+**Usage.** Unmetered request. This method does not consume an IMC usage unit.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 Read the Indian exchange holiday calendar for a year. Calendar data is independent of broker execution.
 
 Offline source contract; this page is not a production deployment announcement. Replace symbols, expiries, quantities and mode snapshots with current account evidence before use.
@@ -65,4 +69,3 @@ Schema errors use 400. Authentication and broker-session failures retain endpoin
 The schema requires apikey, but the current calendar service does not verify its identity. This is a documented limitation, not account authentication evidence. No broker capability, order-mode lease or usage-recording decorator is involved. The response contains year, timezone=Asia/Kolkata and data with holiday/exchange-session records.
 
 Source handler: `restx_api.market_holidays.MarketHolidays.post`. Source services: `services.market_calendar_service.get_holidays`.
-

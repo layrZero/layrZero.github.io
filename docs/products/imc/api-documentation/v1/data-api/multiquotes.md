@@ -1,5 +1,9 @@
 # Multiple quotes
 
+**Usage.** Unmetered request. This method does not consume an IMC usage unit.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 Fetch quote snapshots for a nonempty list of symbol/exchange pairs. Inspect every result for individual symbol errors.
 
 Offline source contract; this page is not a production deployment announcement. Replace symbols, expiries, quantities and mode snapshots with current account evidence before use.
@@ -78,4 +82,3 @@ Schema errors use 400. Authentication and broker-session failures retain endpoin
 Uses native broker multi-quote support when present and individual quote reads otherwise. The top-level response uses results, with symbol/exchange/data or per-symbol errors. Top-level success does not imply every symbol succeeded. Requires a usable broker data session even in Analyze. No order-mode preconditions or route usage-recording decorator are attached.
 
 Source handler: `restx_api.multiquotes.MultiQuotes.post`. Source services: `services.quotes_service.get_multiquotes`.
-

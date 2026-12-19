@@ -35,8 +35,7 @@ const FeatureList: FeatureItem[] = [
     Svg: require('@site/static/img/undraw_docusaurus_react.svg').default,
     description: (
       <>
-        Find Vyapar Sanket app walkthroughs and India Market Connector API
-        and integration references in their product sections.
+        Follow a strategy from Registered RA through Vyapar Sanket to India Market Connector.
       </>
     ),
   },

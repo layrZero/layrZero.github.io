@@ -1,5 +1,11 @@
 # CancelOrder
 
+**Usage.** Management or reconciliation. No usage unit. Access still requires the applicable identity, mode and ownership checks.
+
+The original strategy, working order and broker binding must match. Reconcile `409 ORDER_EVIDENCE_UNVERIFIED` against the fresh broker book before retrying.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 ## POST `/api/v1/cancelorder`
 
 

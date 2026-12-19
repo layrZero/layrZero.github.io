@@ -1,5 +1,11 @@
 # CancelAllOrder
 
+**Usage.** Management or reconciliation. No usage unit. Access still requires the applicable identity, mode and ownership checks.
+
+The schema permits omitting `strategy`. Specify it to restrict the scope. IMC matches working order IDs against the original ledger and fresh broker book. Protected orders use their dedicated controls. Review individual cancellation outcomes.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 ## POST `/api/v1/cancelallorder`
 
 
@@ -49,7 +55,7 @@ Hosted URL   :  POST https://imc.layr0.org/api/v1/cancelallorder
 | Parameters | Description   | Mandatory/Optional | Default Value |
 | ---------- | ------------- | ------------------ | ------------- |
 | apikey     | App API key   | Mandatory          | -             |
-| strategy   | Strategy name | Mandatory          | -             |
+| strategy | Strategy scope | Optional | null |
 
 ## Required mode metadata
 

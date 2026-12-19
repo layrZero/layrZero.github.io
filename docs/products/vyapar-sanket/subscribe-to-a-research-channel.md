@@ -24,22 +24,19 @@ Start by joining the parent signal channel. Then attach the topic you want to fo
 ## 2. Attach a Research360 topic
 
 1. Open **Profile → Subscribed Topics**. Tap **Configure** on the parent channel.
-2. Under **Select Classification**, tap **Brands → Motilal Research**.
+2. Under **Select Classification**, tap **Brands → Research360**.
 3. Open the available categories until you reach the subtopic you want, then select it.
 4. Tap **Configure** to review the selection. In **Verify Selected Topics**, check the list and tap **Verify** to complete the configuration.
 
 ![Select Classification showing Brands, AI and Partners](/img/products/vyapar-sanket/select-classification.webp)
 
-![The Brands classification showing Motilal Research and its Research360 trading subtopics](/img/products/vyapar-sanket/configure-brands.webp)
 
-## Find partner topics under the same parent
+## 3. Configure partner strategies
 
-In the same **Select Classification** screen, choose **Partners** to look for partner topics compatible with the parent channel you opened. Select the topic and review it in **Verify Selected Topics** before saving.
+Open **Profile → Subscribed Topics → Configure** beside Equity. Confirm a percentage of daily usable capital with **Set allocation**. An unconfirmed allocation blocks new OPEN signals. This control is separate from paying a subscription.
 
-![Illustrative preview only showing an example compatible channel in the Partners classification](/img/products/vyapar-sanket/configure-partners-preview.webp)
+Choose **Partners**. Expand the analyst and groups as in Search. The list keeps only strategies attached to Equity and the groups needed to reach them. For example, if Intraday contains an Equity leaf and a Derivatives leaf, only the Equity leaf appears here. See the [example tree](../registered-ra/channels.md).
 
-*Illustrative preview only*
+Use **Subscribe** or **Unsubscribe** beside the relevant strategy. Check the [subscription and payment state](./ra-subscriptions.md) separately. A group name alone gives no access.
 
-If a Research360 subtopic appears in search but is missing in **Configure**, check that you are configuring the eligible parent for that topic. A topic can be browseable in search even when it cannot be attached to the parent you are currently editing. Check the account’s relevant settings separately before relying on signal delivery or execution.
-
-For the search and browsing steps, see [find a research analyst or channel](/docs/products/vyapar-sanket/find-a-research-analyst).
+If the list is empty, [search for the analyst](./find-a-research-analyst.md) with the search field cleared. Check whether any published leaf matches the parent, refresh the directory and retry loading partner topics. A renamed leaf keeps its identity. Archived or incompatible strategies may disappear.

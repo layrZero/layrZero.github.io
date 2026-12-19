@@ -1,5 +1,11 @@
 # ModifyOrder
 
+**Usage.** Entry or modification. At most one usage unit per accepted parent request. A verified reduction follows the management rules. For an exposure increase on an RA license, send the published signal ID in `X-Layr0-Signal-Id`.
+
+A pure quantity reduction keeps the instrument, side, price type, price, trigger and disclosure unchanged. The new quantity must exceed verified fills. IMC rechecks the working order before dispatch. Increases and repricing require entry authorization. Missing fill or ownership evidence can return `409 ORDER_EVIDENCE_UNVERIFIED`.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 ## POST `/api/v1/modifyorder`
 
 

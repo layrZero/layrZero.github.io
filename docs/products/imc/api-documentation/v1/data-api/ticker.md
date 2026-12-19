@@ -1,5 +1,11 @@
 # Ticker
 
+**Usage.** Metered request. An accepted top-level call can consume one unit. A broker read can count even if the broker later fails.
+
+The path parameter is always an instrument symbol. It cannot change the usage class of this GET request.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 ## GET `/api/v1/ticker/<string:symbol>`
 
 

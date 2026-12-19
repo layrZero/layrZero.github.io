@@ -1,5 +1,11 @@
 # PlaceSmartOrder
 
+**Usage.** Entry or modification. At most one usage unit per accepted parent request. A verified reduction follows the management rules. For an exposure increase on an RA license, send the published signal ID in `X-Layr0-Signal-Id`.
+
+With licensed target sizing, IMC compares signed `position_size` with verified strategy fills and account inventory. An unchanged target places no order and consumes no unit. A decrease requires management permission and a second position read. An increase must match the resolved instrument and actual direction. Close before reversing. Refresh evidence after `TARGET_POSITION_CHANGED` or `TARGET_POSITION_UNVERIFIED`.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 ## POST `/api/v1/placesmartorder`
 
 

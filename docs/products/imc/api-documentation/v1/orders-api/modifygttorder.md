@@ -1,5 +1,11 @@
 # Modify GTT order
 
+**Usage.** Entry or modification. At most one usage unit per accepted parent request. A verified reduction follows the management rules. For an exposure increase on an RA license, send the published signal ID in `X-Layr0-Signal-Id`.
+
+Licensed trigger operations require Auto routing. A generic trigger can open future exposure. The published RA instruction must match the trigger and leg prices. Check current ownership before modification. Reconcile `409 GTT_CONTEXT_UNVERIFIED` before retrying. Use the protected workflow for attached exits.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 Modify an existing broker-hosted trigger using its trigger_id and the complete replacement trigger parameters.
 
 Offline source contract; this page is not a production deployment announcement. Replace symbols, expiries, quantities and mode snapshots with current account evidence before use.
@@ -99,7 +105,7 @@ Schema errors use 400. Authentication and broker-session failures retain endpoin
 
 ### Modes, capabilities and usage
 
-Requires current mode metadata and request_id, including for the book read. GTT retains scoped lease reuse. SINGLE/OCO products are CNC or NRML; MIS is rejected. SINGLE needs a positive triggerprice_sl or triggerprice_tg; OCO needs positive stop/target triggers and leg limits, with stop trigger below target trigger. Broker restrictions remain explicit: Upstox protective-only OCO is unsupported (use protected entry for its native MULTIPLE workflow), Dhan new Super placements require explicit SUPER intent and its extra fields, and other support depends on the current adapter. Existing legacy trigger envelopes are retained; an accepted trigger is not a fill. Both the route and public service participate in the established track_api_usage policy, with existing scoped usage handling retained. See [options/GTT workflow](./options-and-gtt.md) and [Dhan Super contract](./dhan-super-orders.md).
+Requires current mode metadata and request_id, including for the book read. GTT retains scoped lease reuse. SINGLE/OCO products are CNC or NRML; MIS is rejected. SINGLE needs a positive triggerprice_sl or triggerprice_tg; OCO needs positive stop/target triggers and leg limits, with stop trigger below target trigger. Broker restrictions remain explicit: Upstox protective-only OCO is unsupported (use protected entry for its native MULTIPLE workflow), Dhan new Super placements require explicit SUPER intent and its extra fields, and other support depends on the current adapter. Existing legacy trigger envelopes are retained; an accepted trigger is not a fill. Both the route an See the usage classification above. See [options/GTT workflow](./options-and-gtt.md) and [Dhan Super contract](./dhan-super-orders.md).
 
 Source handler: `restx_api.modify_gtt_order.ModifyGTTOrder.post`. Source services: `services.modify_gtt_order_service.modify_gtt_order`.
 
@@ -162,4 +168,3 @@ client.set_mode_context(expected_mode="analyze", expected_balance_type="sandbox"
 result = client.modifysuperorder(request_id='saved-super-request-001', strategy='Python', symbol='RELIANCE', exchange='NSE', action='BUY', quantity=1, product='CNC', entry_pricetype='LIMIT', entry_price=100, target_trigger=110, target_limit=110, stoploss_trigger=90, stoploss_limit=90, trailing_jump=0, trigger_id='YOUR_TRIGGER_ID', leg_name='TARGET_LEG')
 print(result)
 ```
-

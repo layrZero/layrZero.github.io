@@ -1,5 +1,9 @@
 # Synthetic future
 
+**Usage.** Unmetered request. This method does not consume an IMC usage unit.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 Calculate an ATM synthetic futures price from the underlying and call/put quotes. It does not submit either option leg.
 
 Offline source contract; this page is not a production deployment announcement. Replace symbols, expiries, quantities and mode snapshots with current account evidence before use.
@@ -71,4 +75,3 @@ Schema errors use 400. Authentication and broker-session failures retain endpoin
 expiry_date is required in DDMMMYY format. The service resolves ATM contracts and computes strike + call LTP − put LTP. Quote permissions and current master contracts are required. Returns underlying, underlying_ltp, expiry, atm_strike and synthetic_future_price. No orders, mode-precondition fields or route usage-recording decorator are involved.
 
 Source handler: `restx_api.synthetic_future.SyntheticFuture.post`. Source services: `services.synthetic_future_service.calculate_synthetic_future`.
-

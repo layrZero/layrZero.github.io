@@ -1,5 +1,9 @@
 # GTT order book
 
+**Usage.** Metered request. An accepted top-level call can consume one unit. A broker read can count even if the broker later fails.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 Read broker-hosted triggers for the selected binding. Trigger records are distinct from executed order fills.
 
 Offline source contract; this page is not a production deployment announcement. Replace symbols, expiries, quantities and mode snapshots with current account evidence before use.
@@ -76,4 +80,3 @@ Schema errors use 400. Authentication and broker-session failures retain endpoin
 Requires current mode metadata and request_id, including for the book read. GTT retains scoped lease reuse. SINGLE/OCO products are CNC or NRML; MIS is rejected. SINGLE needs a positive triggerprice_sl or triggerprice_tg; OCO needs positive stop/target triggers and leg limits, with stop trigger below target trigger. Broker restrictions remain explicit: Upstox protective-only OCO is unsupported (use protected entry for its native MULTIPLE workflow), Dhan new Super placements require explicit SUPER intent and its extra fields, and other support depends on the current adapter. Existing legacy trigger envelopes are retained; an accepted trigger is not a fill. The service applies track_api_usage; the read retains its existing usage policy. See [options/GTT workflow](./options-and-gtt.md) and [Dhan Super contract](./dhan-super-orders.md).
 
 Source handler: `restx_api.gtt_orderbook.GTTOrderBook.post`. Source services: `services.gtt_orderbook_service.get_gtt_orderbook`.
-

@@ -1,5 +1,11 @@
 # Options multi-order
 
+**Usage.** Entry or modification. At most one usage unit per accepted parent request. A verified reduction follows the management rules. For an exposure increase on an RA license, send the published signal ID in `X-Layr0-Signal-Id`.
+
+An RA request must match the published underlying, exchange, expiry and strike settings where supplied, and every ordered leg. A partial match is denied. Reconcile individual leg results before retrying.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 Resolve and submit multiple option legs. Partial execution is possible; inspect each leg and split result.
 
 Offline source contract; this page is not a production deployment announcement. Replace symbols, expiries, quantities and mode snapshots with current account evidence before use.
@@ -114,7 +120,6 @@ Schema errors use 400. Authentication and broker-session failures retain endpoin
 
 ### Modes, capabilities and usage
 
-The service owns one parent lease through all legs, including parallel leg work. Legs require offset, option_type, action and quantity; optional expiry_date overrides the top-level expiry. Each leg may split and has independent results. A top-level success can contain failed legs; it is not an atomic basket or proof of fills. Semi-auto handling and established child-order usage policies remain in effect; the route adds no separate usage-recording decorator.
+The service owns one parent lease through all legs, including parallel leg work. Legs require offset, option_type, action and quantity; optional expiry_date overrides the top-level expiry. Each leg may split and has independent results. A top-level success can contain failed legs; it is not an atomic basket or proof of fills. The parent service owns accounting across the legs. Semi-auto approval rechecks the original intent.
 
 Source handler: `restx_api.options_multiorder.OptionsMultiOrder.post`. Source services: `services.options_multiorder_service.place_options_multiorder`.
-

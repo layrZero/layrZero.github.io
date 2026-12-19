@@ -1,5 +1,11 @@
 # Protected order book
 
+**Usage.** Management or reconciliation. No usage unit. Access still requires the applicable identity, mode and ownership checks.
+
+A freshly verified record with remaining exposure may include `ra_close_evidence`. Treat it as sensitive, short-lived evidence for the authenticated mobile CLOSE lookup. It expires after 30 seconds. Refresh the book if missing or stale. Never use it for a new entry, log it or substitute a client-generated value.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 Read and reconcile protected workflow evidence without submitting entry or recovery orders. This read is non-billable.
 
 Offline source contract; this page is not a production deployment announcement. Replace symbols, expiries, quantities and mode snapshots with current account evidence before use.
@@ -75,4 +81,3 @@ Schema errors use 400. Authentication and broker-session failures retain endpoin
 Requires current mode metadata and a saved request_id. One top-level mode lease fences the operation; placement separately persists durable business identity. Do not replace a saved placement ID or change its payload to retry an unknown submission. Acknowledgement, trigger acceptance, a missing order, or zero exposure is not fill evidence. Production registration in source is limited to Dhan, Upstox, Zerodha and FYERS; eligible workflows depend on broker capabilities and account authorization. Dhan uses explicit SUPER intent; Upstox uses its native composite workflow; unsupported capabilities remain errors. See [protected-order workflow](./protected-orders.md), [Dhan Super](./dhan-super-orders.md), and [DDPI authorization](../accounts-api/ddpi-status.md). ProtectedOrderBook enforces authentication, license validity and mode fencing but is non-billable; it reconciles evidence and does not automatically attach protection. The success envelope has contract_version=2 and data; each record exposes execution_evidence, verified_by_broker and recovery_required where applicable.
 
 Source handler: `restx_api.protected_orders.ProtectedOrderBook.post`. Source services: `services.protected_order_service.protected_orderbook`.
-

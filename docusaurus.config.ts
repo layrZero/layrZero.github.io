@@ -10,6 +10,11 @@ import { micromark } from 'micromark';
 
 const config: Config = {
   title: 'Layr0 Product Documentation',
+  // Mermaid flowchart tooltips call selection.transition() on mouseout.
+  // Load the D3 prototype extension before the first lazy diagram chunk.
+  clientModules: [require.resolve('d3-transition')],
+  markdown: {mermaid: true},
+  themes: ['@docusaurus/theme-mermaid'],
   tagline: 'Company-wide documentation for Layr0 products',
   favicon: 'img/logo.svg',
 
@@ -160,6 +165,14 @@ const config: Config = {
             {
               label: 'Products',
               to: '/docs/products',
+            },
+            {
+              label: 'Registered RA',
+              to: '/docs/products/registered-ra',
+            },
+            {
+              label: 'Vyapar Sanket',
+              to: '/docs/products/vyapar-sanket',
             },
             {
               label: 'IMC Documentation',

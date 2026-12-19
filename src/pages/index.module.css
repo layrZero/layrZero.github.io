@@ -35,7 +35,11 @@
 .productCard {
   border: 1px solid var(--ifm-color-emphasis-200);
   border-radius: 8px;
+  display: flex;
+  flex-direction: column;
   padding: 1.25rem;
+  border-top: 4px solid var(--ifm-color-primary);
+  background: var(--ifm-background-surface-color);
 }
 
 .productMeta {
@@ -44,10 +48,12 @@
   gap: 1rem;
   color: var(--ifm-color-emphasis-700);
   font-size: 0.85rem;
+  margin-bottom: 0.8rem;
   text-transform: uppercase;
 }
 
 .hostStatus {
   color: var(--ifm-color-emphasis-700);
+  margin-top: auto;
   font-size: 0.9rem;
 }

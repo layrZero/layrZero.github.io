@@ -1,5 +1,11 @@
 # BasketOrder
 
+**Usage.** Entry or modification. At most one usage unit per accepted parent request. A verified reduction follows the management rules. For an exposure increase on an RA license, send the published signal ID in `X-Layr0-Signal-Id`.
+
+An RA basket requires an explicitly published ordered list of instructions. A single-symbol signal cannot authorize a basket. Each child supports optional `orders[].trigger_price` (non-negative float, default 0) and `orders[].disclosed_quantity` (non-negative integer, default 0).
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 ## POST `/api/v1/basketorder`
 
 

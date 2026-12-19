@@ -16,6 +16,14 @@ Trader Central manages your India Market Connector (IMC) license and invoices. Y
 
 IMC records usage for actions covered by your license. For example, placing an order through [Placeorder](./api-documentation/v1/orders-api/placeorder.md) is a metered action. A [Ping](./api-documentation/v1/accounts-api/ping.md) request checks whether IMC has stored broker authentication and is not metered. Check the individual [API reference](./api-documentation/v1/README.md) for the behavior of a specific endpoint.
 
+## RA subscriptions in development
+
+In the development app, open Search → Partners and choose an individual topic. Topics under the same research analyst share the allowance for one 14-day cycle. Open Profile → Licenses and usage to see the selected plan and remaining calls.
+
+Switching analysts keeps the current cycle and used calls. A higher price requires only the amount above the gross value already settled. The existing subscription stays in effect while that difference is pending. A paid renewal starts a new cycle. An upgrade keeps the original end date.
+
+See [subscription choices](../vyapar-sanket/ra-subscriptions.md) and [trace a signal in IMC](./ra-execution.md) to compare payment, accepted usage and fills.
+
 ## Understand and pay your invoice
 
 | Billing type | How it works |

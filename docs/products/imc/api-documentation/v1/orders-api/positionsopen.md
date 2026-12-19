@@ -1,5 +1,11 @@
 # PositionsOpen
 
+**Usage.** Management or reconciliation. No usage unit. Access still requires the applicable identity, mode and ownership checks.
+
+Keep the original binding and mode snapshot. An error reading the position ledger is not a flat position. Zero remaining exposure does not identify which exit filled.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 ## POST `/api/v1/positionsopen`
 
 

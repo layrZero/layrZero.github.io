@@ -1,5 +1,11 @@
 # Margin calculator
 
+**Usage.** Unmetered request. This method does not consume an IMC usage unit.
+
+For an Analyze protected-entry estimate set `protected_entry` to `true` at the request root. IMC checks each exchange session before calculating the basket. A closed exchange returns `400 MARKET_CLOSED`. An unavailable session check returns `503 MARKET_STATUS_UNAVAILABLE`. The default is `false`. This flag does not place or authorize an order.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 Estimate margin for a basket of positions without placing orders. Analyze uses sandbox calculations; Live uses the selected broker adapter.
 
 Offline source contract; this page is not a production deployment announcement. Replace symbols, expiries, quantities and mode snapshots with current account evidence before use.
@@ -17,6 +23,7 @@ Authentication: apikey JSON; identity checked in route/service. Send a JSON obje
 | `expected_mode_version` | Integer | Yes | required | Current integer version returned by Funds/Analyzer; refresh after a mode switch. |
 | `request_id` | String | Yes | required | Save before submission. For protected placement retain the same ID and payload for an intentional retry; do not replay an ambiguous submission automatically. |
 | `apikey` | String | Yes | required | Per-broker IMC key; never use the broker access token. |
+| `protected_entry` | Boolean | No | `false` | Check exchange sessions for a protected entry in Analyze. |
 | `positions` | List | Yes | required | 1–50 positions; see nested fields below. |
 | `positions[].symbol` | String | Yes | required | Current IMC trading symbol from master contracts. |
 | `positions[].exchange` | String | Yes | required | Exchange identifier supported by the selected instrument and broker. |
@@ -46,6 +53,31 @@ Authentication: apikey JSON; identity checked in route/service. Send a JSON obje
       "pricetype": "MARKET"
     }
   ]
+}
+```
+
+### Protected-entry example (Analyze)
+
+Use the same mode snapshot as above. The flag belongs beside `positions`, outside the array.
+
+```json
+{
+  "expected_mode": "analyze",
+  "expected_balance_type": "sandbox",
+  "expected_mode_version": 7,
+  "request_id": "saved-business-request-001",
+  "apikey": "YOUR_BROKER_IMC_KEY",
+  "positions": [
+    {
+      "symbol": "RELIANCE",
+      "exchange": "NSE",
+      "action": "BUY",
+      "quantity": "1",
+      "product": "MIS",
+      "pricetype": "MARKET"
+    }
+  ],
+  "protected_entry": true
 }
 ```
 
@@ -99,4 +131,3 @@ Schema errors use 400. Authentication and broker-session failures retain endpoin
 Nested positions require symbol, exchange, action, quantity, product and pricetype. Quantity/price/trigger_price are strings in this schema. MARKET price may be "0"; LIMIT needs positive price; SL needs positive price and trigger; SL-M needs positive trigger. Current mode preconditions are required even though this is a calculation. Live requires a usable broker session and a margin-capable adapter; missing capability returns 501. Broker margin responses are retained, so data fields depend on the adapter. Analyze uses sandbox calculations. No route usage-recording decorator is attached; service logging is not proof of billing.
 
 Source handler: `restx_api.margin.MarginCalculator.post`. Source services: `services.margin_service.calculate_margin`.
-

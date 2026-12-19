@@ -1,5 +1,9 @@
 # Chart preferences
 
+**Usage.** Unmetered request. This method does not consume an IMC usage unit. This applies to both GET and POST.
+
+See [authorization, usage and retry rules](./execution-and-usage.md).
+
 Read or update cloud chart preferences associated with the API key. This endpoint does not fetch candles or place trades.
 
 Offline source contract; this page is not a production deployment announcement. Replace symbols, expiries, quantities and mode snapshots with current account evidence before use.
@@ -120,4 +124,3 @@ Schema errors use 400. Authentication and broker-session failures retain endpoin
 GET authenticates with query apikey and returns saved preferences in data. POST authenticates with body apikey and merges all other JSON fields as preferences; at least one preference is required. Custom preferences remain supported without a restrictive allowlist. The recursive forbidden-field policy still applies to preference objects and arrays. No order mode preconditions or usage-recording decorator are attached. Missing query key/no preferences returns 400; invalid key returns 403.
 
 Source handler: `restx_api.chart_api.ChartPreferencesResource.post`. Source services: `services.chart_service.update_chart_preferences`.
-

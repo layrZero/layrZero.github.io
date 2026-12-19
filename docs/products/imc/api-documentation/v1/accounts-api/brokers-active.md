@@ -1,12 +1,18 @@
 # Broker discovery
 
+**Usage.** Unmetered request. This method does not consume an IMC usage unit.
+
+This is a trusted application call. A personal API key alone cannot satisfy application authorization. Check the exact binding’s `authenticated_today` value. A successful ping is insufficient to prove daily login.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 List all registered broker bindings under the supplied key’s user/license, including whether each completed today’s login in IST.
 
 Offline source contract; this page is not a production deployment announcement. Replace symbols, expiries, quantities and mode snapshots with current account evidence before use.
 
 ## POST `/api/v1/brokers/active`
 
-Authentication: application Authorization header (AUTH_MAGIC_KEY) plus apikey JSON. Send a JSON object with Content-Type: application/json.
+Authentication: application Authorization header plus apikey JSON. Send a JSON object with Content-Type: application/json.
 
 ### Parameters
 
@@ -73,7 +79,6 @@ Schema errors use 400. Authentication and broker-session failures retain endpoin
 
 ### Modes, capabilities and usage
 
-The Authorization header must equal the configured AUTH_MAGIC_KEY exactly (no Bearer prefix). This is trusted application authorization, not the user API key. Returns all bindings, including disabled ones, with per-broker apikey, order_mode, authenticated_today and disabled_reason; unauthenticated bindings also include daily_login_url. count includes disabled bindings. Select only a binding with authenticated_today=true and use its own key/mode context. No mode lease or usage-recording decorator is attached to this route. Missing application authorization returns 401; server configuration missing AUTH_MAGIC_KEY returns 500; an invalid binding key returns 403.
+Only an approved integration can supply the application Authorization header. An individual broker key alone is insufficient. Keep the response private. Returns all bindings, including disabled ones, with per-broker apikey, order_mode, authenticated_today and disabled_reason; unauthenticated bindings also include daily_login_url. count includes disabled bindings. Select only a binding with authenticated_today=true and use its own key/mode context. No mode lease or usage-recording decorator is attached to this route. Missing application authorization returns 401; missing server authorization configuration returns 500; an invalid binding key returns 403.
 
 Source handler: `restx_api.brokers.ActiveBrokers.post`. Source services: `services.brokers_service.get_active_brokers`.
-

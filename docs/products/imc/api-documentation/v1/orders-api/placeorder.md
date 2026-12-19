@@ -1,8 +1,13 @@
 # Placeorder
 
+**Usage.** Entry or modification. At most one usage unit per accepted parent request. A verified reduction follows the management rules. For an exposure increase on an RA license, send the published signal ID in `X-Layr0-Signal-Id`.
+
+For an RA entry, the published OPEN must match the symbol, exchange and side. Optional `underlying_ltp` is a floating-point reference price for an options execution (default `null`). It does not replace the requested order price.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 ## POST `/api/v1/placeorder`
 
-This endpoint is metered. See [IMC usage and billing](../../../usage-and-billing.md) for how metered actions relate to your license and invoice.
 
 
 ## Endpoint URL

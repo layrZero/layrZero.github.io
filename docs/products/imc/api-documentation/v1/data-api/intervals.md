@@ -1,5 +1,9 @@
 # Intervals
 
+**Usage.** Metered request. An accepted top-level call can consume one unit. A broker read can count even if the broker later fails.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 ## POST `/api/v1/intervals`
 
 

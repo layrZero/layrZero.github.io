@@ -6,9 +6,9 @@ export type ProductDocsEntry = {
   slug: string;
   status: ProductStatus;
   docsPath: string;
-  productHost: string;
+  productHost?: string;
   productHostStatus: string;
-  sourceRepoPath: string;
+
   description: string;
 };
 
@@ -21,7 +21,6 @@ export const products: ProductDocsEntry[] = [
     docsPath: '/docs/products/imc',
     productHost: 'https://imc.layr0.org',
     productHostStatus: 'Hosted by Layr0',
-    sourceRepoPath: 'C:\\Users\\adyse\\Documents\\github\\India-marketConnector',
     description:
       'Layr0-hosted broker gateway for Indian market automation, REST APIs, WebSocket market data, analyzer mode, and strategy reconciliation.',
   },
@@ -33,7 +32,15 @@ export const products: ProductDocsEntry[] = [
     docsPath: '/docs/products/vyapar-sanket',
     productHost: 'https://vyaparsanket.layr0.org',
     productHostStatus: 'Android app',
-    sourceRepoPath: 'Indian-crossTrader',
     description: 'Find research channels and manage Research360 and partner topics in the Vyapar Sanket Android app.',
+  },
+  {
+    name: 'Registered RA',
+    shortName: 'Registered RA',
+    slug: 'registered-ra',
+    status: 'available',
+    docsPath: '/docs/products/registered-ra',
+    productHostStatus: 'Windows desktop',
+    description: 'Set up an analyst terminal, publish strategies, review employee submissions and follow OPEN and CLOSE signals.',
   },
 ];

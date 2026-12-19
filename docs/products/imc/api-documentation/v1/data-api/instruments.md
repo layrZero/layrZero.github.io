@@ -1,5 +1,9 @@
 # Instruments
 
+**Usage.** Unmetered request. This method does not consume an IMC usage unit.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 Download the selected broker’s locally stored master-contract instrument records, optionally filtered by exchange.
 
 Offline source contract; this page is not a production deployment announcement. Replace symbols, expiries, quantities and mode snapshots with current account evidence before use.
@@ -68,4 +72,3 @@ Schema errors use 400. Authentication and broker-session failures retain endpoin
 Supported exchange filters: NSE, BSE, NFO, BFO, BCD, CDS, MCX, NSE_INDEX, BSE_INDEX. Omit exchange for all local instruments. JSON returns status/data; format=csv returns a CSV download. Master-contract freshness controls available symbols; this read is not broker execution evidence. No mode preconditions or usage-recording decorator are attached. The SDK instruments(exchange="NSE") returns a pandas DataFrame on success; instruments() makes separate calls for its known exchanges and combines results, potentially omitting failed exchanges. For CSV use HTTP directly or client.request, not the DataFrame wrapper.
 
 Source handler: `restx_api.instruments.Instruments.get`. Source services: `services.instruments_service.get_instruments`.
-

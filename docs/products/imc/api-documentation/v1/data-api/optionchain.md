@@ -1,5 +1,9 @@
 # Option chain
 
+**Usage.** Unmetered request. This method does not consume an IMC usage unit.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 Resolve an underlying and expiry into a chain around the ATM strike, using master contracts and quote data.
 
 Offline source contract; this page is not a production deployment announcement. Replace symbols, expiries, quantities and mode snapshots with current account evidence before use.
@@ -73,4 +77,3 @@ Schema errors use 400. Authentication and broker-session failures retain endpoin
 expiry_date is mandatory in the REST schema even though the SDK signature permits omission. Always supply it in working calls. Requires quote access and available master contracts. Returns underlying prices, expiry_date, atm_strike and chain entries. No order is placed, and no mode preconditions or route usage-recording decorator are attached.
 
 Source handler: `restx_api.option_chain.OptionChain.post`. Source services: `services.option_chain_service.get_option_chain`.
-

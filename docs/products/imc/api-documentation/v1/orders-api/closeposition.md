@@ -1,5 +1,11 @@
 # ClosePosition
 
+**Usage.** Management or reconciliation. No usage unit. Access still requires the applicable identity, mode and ownership checks.
+
+The schema permits omitting `strategy`, which can broaden the close beyond a single strategy. Specify the original strategy for a scoped close. Reconcile `POSITION_CLOSE_UNRECONCILED` or `TARGET_OPERATION_IN_FLIGHT` before submitting again. Check each returned order ID, filled quantity and remaining exposure.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 ## POST `/api/v1/closeposition`
 
 
@@ -46,7 +52,7 @@ Hosted URL   :  POST https://imc.layr0.org/api/v1/closeposition
 | Parameters | Description   | Mandatory/Optional | Default Value |
 | ---------- | ------------- | ------------------ | ------------- |
 | apikey     | App API key   | Mandatory          | -             |
-| strategy   | Strategy name | Mandatory          | -             |
+| strategy | Strategy scope | Optional | null |
 | expected_mode | Client mode snapshot | Mandatory | - |
 | expected_balance_type | Client balance type snapshot | Mandatory | - |
 | expected_mode_version | Client mode version snapshot | Mandatory | - |

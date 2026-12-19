@@ -1,5 +1,9 @@
 # Ping
 
+**Usage.** Unmetered request. This method does not consume an IMC usage unit.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 Check that IMC can resolve the API key to stored broker authentication. A pong does not perform a live broker health check.
 
 Offline source contract; this page is not a production deployment announcement. Replace symbols, expiries, quantities and mode snapshots with current account evidence before use.
@@ -64,4 +68,3 @@ Schema errors use 400. Authentication and broker-session failures retain endpoin
 The service checks stored broker authentication and returns data.message=pong and data.broker. It does not contact the broker, so success does not prove a current session or trading capability. No mode preconditions, lease or usage-recording decorator are attached.
 
 Source handler: `restx_api.ping.Ping.post`. Source services: `services.ping_service.get_ping`.
-

@@ -1,6 +1,6 @@
 # Authentication And Mode Preconditions
 
-IMC API calls authenticate with the `apikey` field in the JSON request body. The API key identifies the user, license, broker, and broker-specific analyzer/live mode context.
+Most IMC POST calls authenticate with `apikey` in JSON. Use the documented header or query parameter for GET requests. [Broker discovery](./accounts-api/brokers-active.md) also requires application authorization. RA entries require [signal context and eligibility checks](./execution-and-usage.md). The API key identifies the user, license, broker, and broker-specific analyzer/live mode context.
 
 ## Mode Metadata
 

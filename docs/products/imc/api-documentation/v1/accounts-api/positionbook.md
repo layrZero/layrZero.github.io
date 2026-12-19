@@ -1,5 +1,11 @@
 # PositionBook
 
+**Usage.** Metered request. An accepted top-level call can consume one unit. A broker read can count even if the broker later fails.
+
+The JSON schema also accepts an optional `strategy` string. Do not assume a broker-side filter. Match the returned account and instrument records before reconciliation.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 ## POST `/api/v1/positionbook`
 
 
@@ -64,6 +70,3 @@ Hosted URL   :  POST https://imc.layr0.org/api/v1/positionbook
 | Parameters | Description | Mandatory/Optional | Default Value |
 | ---------- | ----------- | ------------------ | ------------- |
 | apikey     | App API key | Mandatory          | -             |
-
-
-

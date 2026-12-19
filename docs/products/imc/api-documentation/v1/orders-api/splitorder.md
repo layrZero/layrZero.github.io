@@ -1,5 +1,11 @@
 # SplitOrder
 
+**Usage.** Entry or modification. At most one usage unit per accepted parent request. A verified reduction follows the management rules. For an exposure increase on an RA license, send the published signal ID in `X-Layr0-Signal-Id`.
+
+The signal must match the instrument and side. Supply optional `trigger_price` (non-negative float, default 0) and `disclosed_quantity` (non-negative integer, default 0) on the parent. Inspect each child outcome before taking further action.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 ## POST `/api/v1/splitorder`
 
 

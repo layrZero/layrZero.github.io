@@ -1,5 +1,9 @@
 # Option Greeks
 
+**Usage.** Unmetered request. This method does not consume an IMC usage unit.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 Calculate implied volatility and Black-76 Greeks using an option quote and an underlying/forward price.
 
 Offline source contract; this page is not a production deployment announcement. Replace symbols, expiries, quantities and mode snapshots with current account evidence before use.
@@ -87,4 +91,3 @@ Schema errors use 400. Authentication and broker-session failures retain endpoin
 Supported option exchanges: NFO, BFO, CDS and MCX. Requires a usable option quote and underlying price or supplied forward_price. Greeks are calculated, not broker execution evidence. Returns symbol metadata, days_to_expiry, spot_price, option_price, implied_volatility and greeks (delta, gamma, theta, vega, rho). No mode preconditions or route usage-recording decorator are attached.
 
 Source handler: `restx_api.option_greeks.OptionGreeks.post`. Source services: `services.option_greeks_service.get_option_greeks`.
-

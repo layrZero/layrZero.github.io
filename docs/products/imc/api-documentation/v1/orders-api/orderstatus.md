@@ -1,5 +1,11 @@
 # OrderStatus
 
+**Usage.** Management or reconciliation. No usage unit. Access still requires the applicable identity, mode and ownership checks.
+
+Use the original order ID, strategy and binding. A `409 ORDER_EVIDENCE_UNVERIFIED` is an unresolved identity or order check, not evidence of a cancelled or filled order.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 ## POST `/api/v1/orderstatus`
 
 

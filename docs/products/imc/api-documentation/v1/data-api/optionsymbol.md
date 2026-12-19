@@ -1,5 +1,9 @@
 # Option symbol
 
+**Usage.** Unmetered request. This method does not consume an IMC usage unit.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 Resolve ATM/ITM/OTM selection into an actual option symbol and instrument metadata without submitting an order.
 
 Offline source contract; this page is not a production deployment announcement. Replace symbols, expiries, quantities and mode snapshots with current account evidence before use.
@@ -78,4 +82,3 @@ Schema errors use 400. Authentication and broker-session failures retain endpoin
 No order is placed. Resolution needs master contracts and quote access. expiry_date can be omitted when the underlying identifies its expiry; otherwise provide it. The optional strategy field is deprecated. Returns symbol, exchange, lotsize, tick_size, freeze_qty and underlying_ltp. No mode preconditions or route usage-recording decorator are attached.
 
 Source handler: `restx_api.option_symbol.OptionSymbol.post`. Source services: `services.option_symbol_service.get_option_symbol`.
-

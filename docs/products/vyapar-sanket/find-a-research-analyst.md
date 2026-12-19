@@ -1,6 +1,6 @@
 ---
 title: Find a research analyst or channel
-description: Find the Partners tab and browse Motilal Research in Vyapar Sanket’s Android channel search.
+description: Find the Partners tab and browse Research360 in Vyapar Sanket’s Android channel search.
 ---
 
 # Find a research analyst or channel
@@ -19,14 +19,12 @@ On **Home**, tap the search bar at the top of the screen. You can also tap **Sea
 
 ![Channel search bar with the Brands, AI and Partners tabs beneath it](/img/products/vyapar-sanket/search-bar-and-tabs.webp)
 
-![Illustrative preview only showing an example analyst and channel in Partners beneath the search bar](/img/products/vyapar-sanket/search-partners-preview.webp)
 
-*Illustrative preview only*
+
+In releases with partner subscriptions, expand a partner and browse groups in publication order. Try a strategy name, group, algorithm description, market segment or main topic. Select an individual leaf to [review subscription options](./ra-subscriptions.md). A listed analyst may have no published strategies yet.
 
 If a name returns nothing, try a shorter spelling, clear the search text, or check the firm name. Search results depend on which entries are available to your app.
 
 ## Browse Research360
 
-Switch to **Brands**, select **Motilal Research**, and open a category such as **Stocks** or **Derivatives**. You can browse the research subtopics and closed calls here. If you want to configure a subtopic under a signal channel, continue to [subscribe and configure a topic](/docs/products/vyapar-sanket/subscribe-to-a-research-channel).
-
-![The Motilal Research screen showing Stocks and Derivatives branches](/img/products/vyapar-sanket/research360-browse.webp)
+Switch to **Brands**, select **Research360**, and open a category such as **Stocks** or **Derivatives**. You can browse the research subtopics and closed calls here. If you want to configure a subtopic under a signal channel, continue to [subscribe and configure a topic](/docs/products/vyapar-sanket/subscribe-to-a-research-channel).

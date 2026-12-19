@@ -1,5 +1,11 @@
 # Cancel GTT order
 
+**Usage.** Management or reconciliation. No usage unit. Access still requires the applicable identity, mode and ownership checks.
+
+Use the original strategy and active trigger binding. If ownership cannot be confirmed, reconcile `409 GTT_CONTEXT_UNVERIFIED`. A cancellation acknowledgement alone does not rule out a simultaneous trigger.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 Cancel an existing broker-hosted trigger. Confirm broker state before assuming linked exposure has closed.
 
 Offline source contract; this page is not a production deployment announcement. Replace symbols, expiries, quantities and mode snapshots with current account evidence before use.
@@ -79,7 +85,7 @@ Schema errors use 400. Authentication and broker-session failures retain endpoin
 
 ### Modes, capabilities and usage
 
-Requires current mode metadata and request_id, including for the book read. GTT retains scoped lease reuse. SINGLE/OCO products are CNC or NRML; MIS is rejected. SINGLE needs a positive triggerprice_sl or triggerprice_tg; OCO needs positive stop/target triggers and leg limits, with stop trigger below target trigger. Broker restrictions remain explicit: Upstox protective-only OCO is unsupported (use protected entry for its native MULTIPLE workflow), Dhan new Super placements require explicit SUPER intent and its extra fields, and other support depends on the current adapter. Existing legacy trigger envelopes are retained; an accepted trigger is not a fill. Both the route and public service participate in the established track_api_usage policy, with existing scoped usage handling retained. See [options/GTT workflow](./options-and-gtt.md) and [Dhan Super contract](./dhan-super-orders.md).
+Requires current mode metadata and request_id, including for the book read. GTT retains scoped lease reuse. SINGLE/OCO products are CNC or NRML; MIS is rejected. SINGLE needs a positive triggerprice_sl or triggerprice_tg; OCO needs positive stop/target triggers and leg limits, with stop trigger below target trigger. Broker restrictions remain explicit: Upstox protective-only OCO is unsupported (use protected entry for its native MULTIPLE workflow), Dhan new Super placements require explicit SUPER intent and its extra fields, and other support depends on the current adapter. Existing legacy trigger envelopes are retained; an accepted trigger is not a fill. Both the route an See the usage classification above. See [options/GTT workflow](./options-and-gtt.md) and [Dhan Super contract](./dhan-super-orders.md).
 
 Source handler: `restx_api.cancel_gtt_order.CancelGTTOrder.post`. Source services: `services.cancel_gtt_order_service.cancel_gtt_order`.
 
@@ -122,4 +128,3 @@ client.set_mode_context(expected_mode="analyze", expected_balance_type="sandbox"
 result = client.cancelsuperorder(request_id='saved-super-request-001', strategy='Python', trigger_id='YOUR_TRIGGER_ID', cancel_scope='EXITS')
 print(result)
 ```
-

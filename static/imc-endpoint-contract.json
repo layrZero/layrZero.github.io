@@ -1,8 +1,8 @@
 {
-  "baseline_revision": "ec9832a7bd461e07115315f990374e9c2450a0f1",
-  "branch": "codex/imc-endpoint-wiring-validation",
+  "baseline_revision": "c023e413453846484170025650aa6b7bbb9cab49",
+  "branch": "master",
   "working_tree_source_sha256": {
-    "app.py": "df7e54b228b827c0a8855df41dacac3394079da0a0d03f29f6ba2ae13e6f3e0d",
+    "app.py": "180a3312e025af7c91887836d08819ba8c08794ef1e0634257a53ca9a153ae77",
     "blueprints\\playground.py": "5a9d9e8bb1b256396ab7382f5ffb9fac4618384b66bf9bed60c19774c6dfc742",
     "restx_api\\__init__.py": "242c5dfa4fa32954aa6e8bfc9830158ae46d276d83b567015c494d648ade9dff",
     "restx_api\\account_schema.py": "bb63ead144696772ac61c3ed7257a245198207604c686eef12ca46c0acf7ca46",
@@ -20,7 +20,7 @@
     "restx_api\\dhan_super_schema.py": "8ee5ef818d912463115d6faf8bc378a2fd45ffd24ca34ba57684c86eb80a9f7f",
     "restx_api\\expiry.py": "a061134613578d021dfa04ed56bf600782a5c555f0f03940dab3c85537059f0e",
     "restx_api\\funds.py": "bd06e01efc9cca3bd2b3ff931eba7657a724b8692240204b75c25aea0c6b27fe",
-    "restx_api\\gtt_mode.py": "ece732ed84bdf4e7295de54b335b12f44ed1e41919848b20e5f08037336b7871",
+    "restx_api\\gtt_mode.py": "2ea8d1b8445c91d8c36f41179b0f2be6c16591aa8c0967b48d18afc0b91d3836",
     "restx_api\\gtt_orderbook.py": "3d4a52eb54203bc5062c9509e9381672cde6af3930b25be4f00f41c40ecbe0f4",
     "restx_api\\history.py": "e5cad0acca10de1fa73b05a76578d51f8445777d6b1f9f6c7c16cbdaf0ec89a9",
     "restx_api\\holdings.py": "0797f38cd0630bcadb9ecad2d4bf64b8e9f397d5751fe5d83728ad814d845943",
@@ -46,78 +46,86 @@
     "restx_api\\pnl_symbols.py": "1d7ce876f696da50d28656289a77f108f23ea6ad552ec2372a43770b65cc5b59",
     "restx_api\\positionbook.py": "1384a5e8e8296248534f330c3159b8578070846ba58ebd2dd9d2f850a0cdcfdb",
     "restx_api\\positionsopen.py": "9b10f3bb4074e515faf0edfe5a5487664989050c37281f814228595df1c22509",
-    "restx_api\\protected_mode.py": "538cdb53a5aeeeaa4d15732939cb4ca7de38159720a614086b740e7bf3f1c460",
-    "restx_api\\protected_orders.py": "a98c64ae3e39bb3ee2ea1e3aabf2816fadd7de17e6f24a3193f87394c170e48d",
+    "restx_api\\protected_mode.py": "208c73946da958e89fbaf20bd6118d7ab6ffdf371c8473040aadacb9b579d135",
+    "restx_api\\protected_orders.py": "41480bbaba92e204ddcf7f4d9c43f61711dbae0f8fed3bc4add7448e20b1384d",
     "restx_api\\quotes.py": "01240f0dd8cbd4754cc3ba365e1aa029e451895a51b48e3002976ac5365d9706",
-    "restx_api\\schemas.py": "722edb1ada6e6c086fe2f58e700cf936c65df45adc3db140abe041b4cb3baccd",
+    "restx_api\\schemas.py": "45b038c42d9d801567d1ff29e45bbfc3ffe4ae2b72e940f41c97d61fae2e69ed",
     "restx_api\\search.py": "ff89b65ba5a24b635a40d1edf9574c6fefbdc6b8cba7514c172e17f56d55b1f0",
     "restx_api\\split_order.py": "7e4d689196193cf5ba2c70834a98307841c2866cfcb67ee19b6a89f14bace41c",
     "restx_api\\strategy_analytics_api.py": "235ef0cad0d0f711779ca9c5cb0ba1fed87d4d3856df34d58051d763cdf867ed",
     "restx_api\\symbol.py": "e9b1d693a81d4966140c7eac9b77764c90d492bb791753ed16465539effddf5c",
     "restx_api\\synthetic_future.py": "91a417d3262d667e74d4514f58c7af958b4594fb9b9d72c090872b1f9df0a099",
-    "restx_api\\ticker.py": "b781b23564d28f24f8539d06918d10aff731f80297780e96b5e7e41cfdad09f5",
+    "restx_api\\ticker.py": "7990bbd4a460ba4f8fd4a13b15a40f177837fbf96fd452eb3d1350cec7c4aa22",
     "restx_api\\tradebook.py": "f196b1267a4cb7ff320b438871218ad493ce9b0f172147450a95969a555f9402",
-    "services\\action_center_service.py": "95c8ae9c1107bb1b46d671660b018ebe026db9c89c30a2267ba16d592c923c09",
-    "services\\analyzer_gtt_service.py": "ad472afc358786578ba75d96848ed0bcb9c71780511c41d351c7b2d893afa892",
+    "services\\action_center_service.py": "c5c7dd2324f1b1cb98421743875f431d7937344d5ffacf25ea08a4fb7fef4382",
+    "services\\analyze_protected_order.py": "f6d4a84435cbe8e91c24faa9b8596d057ca50ba4e67352f2901a5b5f6d35c15a",
+    "services\\analyzer_gtt_service.py": "e33139c10c0b58f3fd30fd709ef2b4111fc681c15d408dc9f292e09bc2cd2c50",
     "services\\analyzer_service.py": "b6d646894b6476bd517a6dd5c885dcee3276cd3aa3661d0d04f31fd165efae90",
-    "services\\basket_order_service.py": "4a717bbf8484ff286466a5aca5418623326fde21d9aedaa4e0dea6ce8891bf79",
+    "services\\basket_order_service.py": "b03ba80b48c6f46915222489cf57dbbc645fcb60e5d8d1856615dc62469a6df5",
     "services\\broker_capabilities.py": "0aab18f000fe1e324630444420ab47ea488fbffd607e7dae5040f58b05d1abf4",
     "services\\brokers_service.py": "fc0456a03d68580df352b2c1f7f3c3aad108a0ac280d528da69b7e5d2f068499",
-    "services\\cancel_all_order_service.py": "381a97aafd2c03e2c1acf7c12023b8aa13d74c40947cef3e5b08d173200358da",
-    "services\\cancel_gtt_order_service.py": "68899a8f3a3ec3f5fadfb9a956927b2167f14619a04f5cc19b593c203899b8da",
-    "services\\cancel_order_service.py": "ce30610a5df25a9a7eab83395ed5db75c2deccc46d7ce8f2dda92f59e69d26f6",
+    "services\\cancel_all_order_service.py": "2fd358c80a65c1fc9b641629f3c7276f598cafa155692a50ac8f2626f8f2ea53",
+    "services\\cancel_gtt_order_service.py": "8a3c18df4b19b210093929f833f7aa85f4e0022ed52e0280b08aa08db8bf7d64",
+    "services\\cancel_order_service.py": "75b6472b38d8852b2ecb39579fd7cfe95754562fbd9ad5d4fd0a59589a4267b3",
     "services\\chart_service.py": "5e81e4221690127b7d9b6b8b40955dc5d945af413c30e8ea03f27189de05400a",
     "services\\cleanup_service.py": "fb591540302e809f26ad26b455b9e0fd37d18f07ac46b48cdcd271330fe18d45",
-    "services\\close_position_service.py": "c79a48166604ff07fe22385c6b3b2972be57dbfdbc97cea0b13457386c12d416",
+    "services\\close_position_service.py": "09e20a51b6edc16ab66a93f6c6aa63087641f880c2c41da75f4c2e0945d14bb6",
     "services\\ddpi_service.py": "4364b641f6e267d4157f050f04ee462e5cee33ccfdd23c168aed4fb2002bbbb3",
-    "services\\depth_service.py": "76fe3e930f27d24b35350080f9ec377f1fd36d7f440c25d054705dbb05f88ac5",
-    "services\\dhan_gtt_service.py": "b7a7746c6b3f53330467d19dbb8a3fc3604e41c098e672add35ad3f998180593",
+    "services\\depth_service.py": "10f6d594d65f6b048930c8ec8890db2f97e51acb89628e8572b45f75461a9477",
+    "services\\dhan_gtt_service.py": "5d97917249d20aa2ff79ba7af05ab9977e02e5b17b3b6527b62361e4cde265ad",
     "services\\expiry_service.py": "087a1824e66122cdd4e499477b5bb916a7b125136ac4223a91e4549b42d39488",
-    "services\\funds_service.py": "3adbe6e4a06a849c005f6e1b63dec9840317676ec8e7667568db1be634ffb223",
-    "services\\gtt_mode.py": "26e3e19251a9c21eb01b8001988b9b188c673ce605b3975b9dfb477f8184e954",
-    "services\\gtt_orderbook_service.py": "9e5c2a50734e65cbc38350e5fbdd211c076826f733cf7463513d741ad45baa84",
-    "services\\history_service.py": "4cfe8910a04ba30da8f676d544859bc19fdc30fab467501c127d179e57dd4be7",
-    "services\\holdings_service.py": "3b89d08c36ee1d66584d933cda3a651402655f7163daccc3f5a3834ced6f0a31",
+    "services\\funds_service.py": "9881c375395033b9f0b1f17b576f5f4a5422cd22357403a3fd13fe9a133e6872",
+    "services\\gtt_evidence.py": "861db249af9a8946fe76ac4b7bf3afaaf27feaecf5128e61a6cc9904e96722f3",
+    "services\\gtt_mode.py": "90f390b276c09ee66a59b320c12c2f498b90d2becc033f6b571fa512127997e3",
+    "services\\gtt_orderbook_service.py": "1f344af3f7dcdeb8c025887fb117af835c2c23b31e9762869257e2c6b5b79547",
+    "services\\history_service.py": "a24356ae5409b0b6758fea98d848ecb8b2f6b8097c8be13150c5fe945fa41f5b",
+    "services\\holdings_service.py": "f906d207e17c6b2fb35fae07e0cf045060f50871e935d918780c40b37e7160a4",
     "services\\instruments_service.py": "498b6a7d2cead7ec6698a1cde2f0306ee229adb225ae5ea114160c7db6918e3a",
     "services\\intervals_service.py": "1c366f848677c76c828fe0c7d8f66c306c1dcc1a9f1d0e1cf51ff9b3cac6d84a",
     "services\\margin_service.py": "168b35b9a6ce532fd49c02a65bdd11c7fa83c82573213a061107cd093b715658",
     "services\\market_calendar_service.py": "4ea1a5f3e26ce54ba610da95c9cf1e592b5ad123f676ab376def6831dc187179",
     "services\\market_data_service.py": "5c884592c6560b304f10aedeaa556304abdeaf337938d06dff8a407d3a8e7258",
-    "services\\mode_context.py": "7f86ec600bac54bef2a60e662722e074bbaeb3dc27d0a8d09376367c2a15e328",
-    "services\\mode_switch_exposure.py": "994189fa2c9c1315d24137bee2836842d6263c574502b5e20b4aa0e539432cae",
-    "services\\modify_gtt_order_service.py": "22f8e1f452a86b4645d5c526e5cffaa3c40749745ed22f17bbf22833c9aa04c5",
-    "services\\modify_order_service.py": "839687d5cf03f833a2844e779b5ba5925086104f3903458e0a62abdb685fd16a",
-    "services\\option_chain_service.py": "35ad45391b2aebe728a94ce8a4a9843eb433fb5d37de39395b3cce00df66fc77",
+    "services\\mode_context.py": "6044b2017e9b0e0600e3418982f850f41c0ae70eada9322738c6d23cb194bde2",
+    "services\\mode_switch_exposure.py": "e62e89cffa61f167df796e011a3b93531f4d9207141b2fe3dd6dfaa14ee4bf9d",
+    "services\\modify_gtt_order_service.py": "bc2380217e91b02cfe9d61cc440463c5955a6fce0da9bb4b943b15437d5288e5",
+    "services\\modify_order_service.py": "f84da6c7b3476cba16533614aacdb9735a38e8353f701940620e415866a65c53",
+    "services\\option_chain_service.py": "d0de2316bf4e88e34f8bc94b9b4cb9ed550fd80b93af8202e9ed0e75a58c4d22",
     "services\\option_greeks_service.py": "b50e30fd7430735f263c336ccc10e43d539cde19a844da9b65fe419ca83e550d",
-    "services\\option_symbol_service.py": "1296773f4d29c3dd7b04798dc83c6eb56a60bba9f3f8d57293cb31153eb7007b",
-    "services\\options_multiorder_service.py": "25ee12099929dea47720a010293ae9bbc6aefbe8d6b6464a05f053690ac69565",
-    "services\\order_router_service.py": "610c583ad013a1ddba00c4ed6f3837b74c3aef5b500e9131c44b8bf9a1c19b88",
-    "services\\orderbook_service.py": "3a02c19cfc95f08460e6249fb915c3d52a42807964b78ab4fd55c88bf0e4b08f",
-    "services\\orderstatus_service.py": "84790b0bc97d4c101f55b2e9234cec29f90dfbcde2c94e21c74c1fc4db03ca50",
+    "services\\option_symbol_service.py": "1d77096115a318613d25ac8421785a2a2488aed8f436f0da8dcef2ec8e9953a9",
+    "services\\options_multiorder_service.py": "ba1143c1c3d59915f484a021316696009cbea1f4a245b4d209cff70902be89b8",
+    "services\\order_evidence.py": "8639f39f4f10f4402ebaf23c0382085b8a6830bfb72c02e1d868788bfe30a6b7",
+    "services\\order_router_service.py": "1bae02916830fa9c413b43d133906868883045b2235523b5b321d042b6804b88",
+    "services\\orderbook_service.py": "38ddf0a7e79e74cfa9453113889871f08e06f5f101c2b48e34396491144c5713",
+    "services\\orderstatus_service.py": "cfa25111030ad6a9ad9cb6f3de89e32f316cede8015c3eb41760d97b27b6e29d",
     "services\\otp_service.py": "1e784106a0cac528e99f48e55dbc8f6a0a47a631a9ad281a930e17ca8a96f5cf",
-    "services\\pending_order_execution_service.py": "16338fab05f4af76d8346968958dc69e7ae9bb0ed51c211ca8c3591ae5e4ecdc",
+    "services\\pending_order_execution_service.py": "0300a97c97fac1d31693abfb0d4314a1d5cca99beb84faad3081668654488583",
     "services\\ping_service.py": "d2ca2c53130affa3ec8260daeb9de4b66b89e5680ef977299925a0880ecb6f51",
-    "services\\place_gtt_order_service.py": "a12e80742eacfe17aca7ed7233c17cbf4be9d3e2abd944c05ca4c09c1100c58c",
-    "services\\place_options_order_service.py": "98855c5322c098815522d4a6dc18bf411e5ec060d1dc99d5ba6ccbc7ee5338a8",
-    "services\\place_order_service.py": "137066031ae024c4053f8788dc6ecf538f30e6962b689ab0f8e62ea424b58eb7",
-    "services\\place_smart_order_service.py": "45085e646a3c569ff8d694793a12213763b7a9619e6310cc6512b76adc35bf4c",
-    "services\\positionbook_service.py": "01faf4d9a853d6a30692952134213265afa9da3e6c95262e29262c146e958051",
-    "services\\positionsopen_service.py": "2fdab60a18b7cda52dfbeb58ed37d027d614d88f90693b02dd2cc35fcd21e339",
-    "services\\protected_broker_common.py": "41473d67bacb2aef4947681cccec66c3ce86aabf6eb6bf1335cdb1219773d3f4",
-    "services\\protected_order_service.py": "07803300d2c4e8706907026ebb560dce48400a27722b12520f9603503477d389",
-    "services\\quotes_service.py": "6da23a9388ab55a23d2560ce9a0810bf0298c81586a0692984ed058db23b7668",
+    "services\\place_gtt_order_service.py": "5e84826d78bd117dc94856de83d1660131206391e18881985c3aaa5f081db0c3",
+    "services\\place_options_order_service.py": "22819c678e77dde3dd0926992b2999ddcd54de43f5eab81351f697b05e7ac579",
+    "services\\place_order_service.py": "1e0a557abdf04e17895a0bf7df10b7c7b86580c7c4cab4c39167453028e51d6b",
+    "services\\place_smart_order_service.py": "db7f7bf201af9ac68ddcad13e16c84befa98e76eb0ebbbb4c34471a065b728be",
+    "services\\pnl_gtt_ownership.py": "79c1f2b473f028693ce5e858a1c662ccaa0ee491c3184443090bf02d9542142f",
+    "services\\pnl_tracking_service.py": "6130eea34aea55ec8552b62a56c5172c6b3bd2e94c885c2332982e7724f42d19",
+    "services\\position_dispatch.py": "6e5eed003300e7100e4a93317fbaf0903c3bdf2d9eb4ca7a0b297fa6e94cd45d",
+    "services\\positionbook_service.py": "55a97cb7fa88899348d3912b4071e0c1f2518d296cbad06039803adead2190e2",
+    "services\\positionsopen_service.py": "f71fe43346e95e99d76905d86c7967638822c5824334046fe915cc92c6f75018",
+    "services\\protected_broker_common.py": "3ed0d74ddfad096dacfea52a107cd18087b0a4a664387dec5e2f66af3cb34ad2",
+    "services\\protected_order_service.py": "82e8cbdb8ec2e31c449fc5568a2ddbf8e46ed72afb4b29ad641723ff0513044e",
+    "services\\quotes_service.py": "c8bb54af71d4ee0a27929a6453061f92c8f2549ad4cb982d4c679b4dfc4f3ed7",
     "services\\sandbox_analytics_service.py": "c821caedf21cbca51a49333910a48bf468c8179efe4895c97b5dc8ce37750df6",
-    "services\\sandbox_execution_service.py": "d750202b43ac9b21e1fb66ce2c62e2433a6f8f3b93aa2c827085c61585c6b30c",
-    "services\\sandbox_router_service.py": "ec19407d2916cd8b767aa936a7b125b89aaa89bd56f0d1ac8589c604a117c82d",
-    "services\\sandbox_service.py": "1bce39dc54d1bdeef22756a625217a34cf9a14bfc8f6ff19b03552ffbd3d2bc3",
+    "services\\sandbox_execution_service.py": "17c922ce483a37197343f9f8a8e7f6e3399fcf15a88dbc4341948eb45459f8b0",
+    "services\\sandbox_router_service.py": "05466a17accb34c0f2272032487fe9c169a9ab07c25fd045de774fcd9efaacfc",
+    "services\\sandbox_service.py": "7271f6a569a42e172dc775947e582d3c70ccc024bd2fe95849640cc563f64e97",
     "services\\search_service.py": "3d8828490c329b3a3e8e8886d3d5ff771d89060940fb6d878eb16bf5b768c14a",
-    "services\\split_order_service.py": "6b3db93f23e25c19804868a3f8eb5dfd0c30a2c35e90870845af24e6b7b024ba",
+    "services\\split_order_service.py": "6eff4ae8f16eb53ee66077bee850f6ae2cc538d886151a954de9316f437fd6fd",
     "services\\strategy_analytics_service.py": "315b60502cdfd56a402db99c2645577e316026115daef23c8de9bca36afc5b5a",
     "services\\strategy_lifecycle.py": "740381a6e25d45e378d053e432f78d4fd68a9154f317638b1a591207604c2a1c",
-    "services\\strategy_order_tracking.py": "6292ec21f033654676bbabd6ee40054abab5c217056c73ae8dbd7ec9a256bd7b",
+    "services\\strategy_order_tracking.py": "ad5a4e6d59e3a07794c5d55d136189bb029f06e478829c4f4d811d9fbdb2d131",
     "services\\symbol_service.py": "a10d842115466f957fb7ad3f05c6f1893f68118b3b077da5b5ae40c41b609181",
     "services\\synthetic_future_service.py": "b9f4a2962727097508348d9aba324a19e4eae9ea08a7ed7f559bdb9c3cf580c9",
-    "services\\tradebook_service.py": "6e36f5fa2797be9939e51cf0d211eaaee4ce27c25f273389b2f16dd696613866",
+    "services\\target_order.py": "b0d42aad9f82323c898c14bd65b4b79be5d576603ee89037d664ebebe1733771",
+    "services\\tradebook_service.py": "ea40c32154269a3902d2c9eb5ce5a4db433501ba34330e64682f040620472620",
+    "services\\underlying_identity.py": "e08c3b5fe9a86618e97abfc0fdafd1234f0017c53d34a9ea76600c26e1b7d8fa",
     "services\\websocket_client.py": "a099dd7b61fb7b4694ef62d81e6fb58b4f0dde475ce75f8f4126d69e5b169388",
     "services\\websocket_service.py": "04c66b0c113d9150c84fd9ffff22397eca11576050e3d0941dc9525edc8382e0",
     "utils\\bruno_blocks.py": "b5029fb5a10758fb1b48c18b75723db2402ff55aa121840497174ef65fdf33db",
@@ -141,7 +149,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Ordinary usage"
     },
     {
       "method": "POST",
@@ -163,7 +172,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Ordinary usage"
     },
     {
       "method": "POST",
@@ -253,7 +263,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Entry or modification, one parent meter"
     },
     {
       "method": "POST",
@@ -262,7 +273,7 @@
       "services": [
         "services.brokers_service.get_active_brokers"
       ],
-      "authentication": "application Authorization header (AUTH_MAGIC_KEY) plus apikey JSON",
+      "authentication": "application Authorization header plus apikey JSON",
       "request_fields": {
         "apikey": {
           "type": "String",
@@ -271,7 +282,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Unmetered namespace"
     },
     {
       "method": "POST",
@@ -311,7 +323,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Management and reconciliation, no usage"
     },
     {
       "method": "POST",
@@ -353,7 +366,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Management and reconciliation, no usage"
     },
     {
       "method": "POST",
@@ -396,7 +410,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Management and reconciliation, no usage"
     },
     {
       "method": "POST",
@@ -434,7 +449,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Management and reconciliation, no usage"
     },
     {
       "method": "GET",
@@ -452,7 +468,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Unmetered namespace"
     },
     {
       "method": "POST",
@@ -470,7 +487,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Unmetered namespace"
     },
     {
       "method": "POST",
@@ -510,7 +528,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Management and reconciliation, no usage"
     },
     {
       "method": "POST",
@@ -528,7 +547,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Ordinary usage"
     },
     {
       "method": "POST",
@@ -554,7 +574,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Ordinary usage"
     },
     {
       "method": "POST",
@@ -584,7 +605,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Ordinary usage"
     },
     {
       "method": "POST",
@@ -602,7 +624,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Ordinary usage"
     },
     {
       "method": "POST",
@@ -636,7 +659,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Ordinary usage"
     },
     {
       "method": "POST",
@@ -674,7 +698,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Ordinary usage"
     },
     {
       "method": "POST",
@@ -696,7 +721,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Ordinary usage"
     },
     {
       "method": "GET",
@@ -722,7 +748,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Unmetered namespace"
     },
     {
       "method": "POST",
@@ -740,7 +767,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Ordinary usage"
     },
     {
       "method": "POST",
@@ -770,6 +798,11 @@
         "apikey": {
           "type": "String",
           "required": true
+        },
+        "protected_entry": {
+          "type": "Boolean",
+          "required": false,
+          "default": false
         },
         "positions": {
           "type": "List",
@@ -818,7 +851,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Unmetered namespace"
     },
     {
       "method": "POST",
@@ -840,7 +874,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Unmetered namespace"
     },
     {
       "method": "POST",
@@ -862,7 +897,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Unmetered namespace"
     },
     {
       "method": "POST",
@@ -957,7 +993,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Entry or modification, one parent meter"
     },
     {
       "method": "POST",
@@ -1036,7 +1073,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Entry or modification, one parent meter"
     },
     {
       "method": "POST",
@@ -1094,7 +1132,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Management and reconciliation, no usage"
     },
     {
       "method": "POST",
@@ -1130,7 +1169,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Unmetered namespace"
     },
     {
       "method": "POST",
@@ -1164,7 +1204,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Unmetered namespace"
     },
     {
       "method": "POST",
@@ -1210,7 +1251,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Unmetered namespace"
     },
     {
       "method": "POST",
@@ -1324,7 +1366,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Entry or modification, one parent meter"
     },
     {
       "method": "POST",
@@ -1428,7 +1471,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Entry or modification, one parent meter"
     },
     {
       "method": "POST",
@@ -1474,7 +1518,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Unmetered namespace"
     },
     {
       "method": "POST",
@@ -1496,7 +1541,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Ordinary usage"
     },
     {
       "method": "POST",
@@ -1539,7 +1585,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Management and reconciliation, no usage"
     },
     {
       "method": "POST",
@@ -1557,7 +1604,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Unmetered namespace"
     },
     {
       "method": "POST",
@@ -1653,7 +1701,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Entry or modification, one parent meter"
     },
     {
       "method": "POST",
@@ -1737,7 +1786,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Entry or modification, one parent meter"
     },
     {
       "method": "POST",
@@ -1829,7 +1879,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Entry or modification, one parent meter"
     },
     {
       "method": "POST",
@@ -1913,7 +1964,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Entry or modification, one parent meter"
     },
     {
       "method": "POST",
@@ -1934,7 +1986,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Unmetered namespace"
     },
     {
       "method": "POST",
@@ -1956,7 +2009,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Ordinary usage"
     },
     {
       "method": "POST",
@@ -2008,7 +2062,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Management and reconciliation, no usage"
     },
     {
       "method": "POST",
@@ -2042,7 +2097,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Management and reconciliation, no usage"
     },
     {
       "method": "POST",
@@ -2068,7 +2124,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Ordinary usage"
     },
     {
       "method": "POST",
@@ -2106,7 +2163,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Management and reconciliation, no usage"
     },
     {
       "method": "POST",
@@ -2132,7 +2190,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Ordinary usage"
     },
     {
       "method": "POST",
@@ -2216,7 +2275,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Entry or modification, one parent meter"
     },
     {
       "method": "GET",
@@ -2229,7 +2289,8 @@
       "request_fields": {},
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Ordinary usage"
     },
     {
       "method": "POST",
@@ -2255,7 +2316,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Ordinary usage"
     },
     {
       "method": "POST",
@@ -2285,7 +2347,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Unmetered namespace"
     },
     {
       "method": "GET",
@@ -2313,7 +2376,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Ordinary usage"
     },
     {
       "method": "POST",
@@ -2335,7 +2399,8 @@
       },
       "playground": true,
       "json_policy": "recursive docs rejection before endpoint processing",
-      "status": "verified offline (registration, schema/mock dispatch and forbidden-field rejection); broker runtime pending"
+      "status": "Source registration and schema checked offline. Live broker behavior is unverified.",
+      "usage_class": "Ordinary usage"
     }
   ]
 }

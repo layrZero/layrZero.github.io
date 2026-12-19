@@ -1,5 +1,9 @@
 # Strategy analytics
 
+**Usage.** Metered request. An accepted top-level call can consume one unit. A broker read can count even if the broker later fails.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 Read order records grouped by strategy, using the license binding and current Live/Analyze context.
 
 Offline source contract; this page is not a production deployment announcement. Replace symbols, expiries, quantities and mode snapshots with current account evidence before use.
@@ -69,4 +73,3 @@ Schema errors use 400. Authentication and broker-session failures retain endpoin
 Analyze uses the sandbox binding and returns mode=sandbox. Live auto and semi_auto return strategies grouped by name without pagination; only status/date filters affect those branches. Live all uses the unified service for richer filtering, but its pagination metadata does not limit the returned records. Sandbox all merges independently paginated pending and executed sources, so it may return up to twice per_page records; api_type filters only pending sandbox records. Status matching also differs: unified Live all splits comma-separated values, while sandbox uses a single exact status. Authentication failures return 401 for missing header key and 403 for an invalid binding/license. The route applies track_api_usage. Numeric pagination parsing currently lacks a controlled validation wrapper: pass positive integers; malformed values can produce a server error. This is a runtime limitation, not a supported input contract.
 
 Source handler: `restx_api.strategy_analytics_api.StrategyAnalytics.get`. Source services: `services.mode_context.get_mode_context`.
-

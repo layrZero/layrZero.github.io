@@ -1,6 +1,6 @@
 # Complete endpoint reference
 
-Offline source audit: IMC baseline `ec9832a7bd461e07115315f990374e9c2450a0f1` with the endpoint-wiring working-tree corrections. This reference is not a claim of deployed broker verification.
+Source revision `c023e413453846484170025650aa6b7bbb9cab49`. The API inventory covers 52 registered operations on 51 paths. See [authorization and billing by method](./execution-and-usage.md). Deployed broker behavior requires separate verification.
 
 Base URL: `https://imc.layr0.org`. Trading and mode-sensitive operations require current mode metadata. All JSON requests reject documentation fields recursively. See [request validation](request-json-validation.md) and [mode requirements](authentication-and-mode-preconditions.md).
 
@@ -11,7 +11,7 @@ Base URL: `https://imc.layr0.org`. Trading and mode-sensitive operations require
 | POST `/api/v1/analyzer` | apikey JSON; identity checked in route/service | `apikey` (String) | None in declared schema; query options may apply |
 | POST `/api/v1/analyzer/toggle` | apikey JSON; identity checked in route/service | `apikey` (String), `mode` (Boolean) | None in declared schema; query options may apply |
 | POST `/api/v1/basketorder` | apikey JSON; identity checked in route/service | `expected_mode` (String), `expected_balance_type` (String), `expected_mode_version` (Integer), `request_id` (String), `apikey` (String), `strategy` (String), `orders` (List) | None in declared schema; query options may apply |
-| POST `/api/v1/brokers/active` | application Authorization header (AUTH_MAGIC_KEY) plus apikey JSON | `apikey` (String) | None in declared schema; query options may apply |
+| POST `/api/v1/brokers/active` | application Authorization header plus apikey JSON | `apikey` (String) | None in declared schema; query options may apply |
 | POST `/api/v1/cancelallorder` | apikey JSON; identity checked in route/service | `expected_mode` (String), `expected_balance_type` (String), `expected_mode_version` (Integer), `request_id` (String), `apikey` (String) | `strategy` (String = null) |
 | POST `/api/v1/cancelgttorder` | apikey JSON; identity checked in route/service | `expected_mode` (String), `expected_balance_type` (String), `expected_mode_version` (Integer), `request_id` (String), `apikey` (String), `strategy` (String), `trigger_id` (String) | None in declared schema; query options may apply |
 | POST `/api/v1/cancelorder` | apikey JSON; identity checked in route/service | `expected_mode` (String), `expected_balance_type` (String), `expected_mode_version` (Integer), `request_id` (String), `apikey` (String), `strategy` (String), `orderid` (String) | None in declared schema; query options may apply |
@@ -28,7 +28,7 @@ Base URL: `https://imc.layr0.org`. Trading and mode-sensitive operations require
 | POST `/api/v1/holdings` | apikey JSON; identity checked in route/service | `apikey` (String) | `strategy` (String) |
 | GET `/api/v1/instruments` | apikey query | `apikey` (String) | `exchange` (String), `format` (String) |
 | POST `/api/v1/intervals` | apikey JSON; identity checked in route/service | `apikey` (String) | None in declared schema; query options may apply |
-| POST `/api/v1/margin` | apikey JSON; identity checked in route/service | `expected_mode` (String), `expected_balance_type` (String), `expected_mode_version` (Integer), `request_id` (String), `apikey` (String), `positions` (List) | None in declared schema; query options may apply |
+| POST `/api/v1/margin` | apikey JSON; identity checked in route/service | `expected_mode` (String), `expected_balance_type` (String), `expected_mode_version` (Integer), `request_id` (String), `apikey` (String), `positions` (List) | `protected_entry` (Boolean, default `false`) |
 | POST `/api/v1/market/holidays` | apikey schema-required; calendar service does not verify identity | `apikey` (String) | `year` (Integer) |
 | POST `/api/v1/market/timings` | apikey schema-required; calendar service does not verify identity | `apikey` (String), `date` (String) | None in declared schema; query options may apply |
 | POST `/api/v1/modifygttorder` | apikey JSON; identity checked in route/service | `expected_mode` (String), `expected_balance_type` (String), `expected_mode_version` (Integer), `request_id` (String), `apikey` (String), `strategy` (String), `trigger_type` (String), `exchange` (String), `symbol` (String), `action` (String), `product` (String), `quantity` (Float), `price` (Float), `trigger_id` (String) | `pricetype` (String = "LIMIT"), `triggerprice_sl` (Float = 0.0), `triggerprice_tg` (Float = 0.0), `stoploss` (Float = null), `target` (Float = null) |

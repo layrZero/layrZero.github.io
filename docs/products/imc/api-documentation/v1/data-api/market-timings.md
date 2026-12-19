@@ -1,5 +1,9 @@
 # Market timings
 
+**Usage.** Unmetered request. This method does not consume an IMC usage unit.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 Read exchange trading-session timings for a date. An empty data list means no returned sessions for that day.
 
 Offline source contract; this page is not a production deployment announcement. Replace symbols, expiries, quantities and mode snapshots with current account evidence before use.
@@ -69,4 +73,3 @@ Schema errors use 400. Authentication and broker-session failures retain endpoin
 The REST schema requires date; the SDK timings() supplies the machine’s current date when omitted. Pass an explicit Indian-market date to avoid timezone ambiguity. Calendar apikey is syntactically required but not identity-verified by this service. No broker capability, order-mode lease or usage-recording decorator is involved. Session start_time/end_time values are epoch milliseconds.
 
 Source handler: `restx_api.market_timings.MarketTimings.post`. Source services: `services.market_calendar_service.get_timings`.
-

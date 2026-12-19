@@ -4,7 +4,7 @@ slug: /products/imc/api-documentation/v1
 
 # IMC API v1
 
-Layr0 India Market Connector exposes REST APIs under `/api/v1`.
+Layr0 India Market Connector exposes 52 method and path combinations under `/api/v1` across 51 paths. Chart supports GET and POST. See [execution authorization and usage by method](./execution-and-usage.md) before integration.
 
 See [IMC usage and billing](../../usage-and-billing.md) for metered actions and how to pay your IMC invoice.
 

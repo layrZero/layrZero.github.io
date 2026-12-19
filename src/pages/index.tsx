@@ -35,7 +35,7 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title={siteConfig.title}
-      description="Product guides for Vyapar Sanket and Layr0 India Market Connector.">
+      description="Product guides for Registered RA, Vyapar Sanket and Layr0 India Market Connector.">
       <HomepageHeader />
       <main>
         <section className={styles.productBand}>
@@ -45,16 +45,15 @@ export default function Home(): ReactNode {
               {products.map((product) => (
                 <article className={styles.productCard} key={product.slug}>
                   <div className={styles.productMeta}>
-                    <span>{product.shortName}</span>
-                    <span>{product.status}</span>
+                    <span>{product.slug === 'registered-ra' ? 'For analysts' : product.slug === 'imc' ? 'For developers' : 'For subscribers'}</span>
                   </div>
                   <Heading as="h3">{product.name}</Heading>
                   <p>{product.description}</p>
                   <p className={styles.hostStatus}>
-                    Product host: {product.productHost} ({product.productHostStatus})
+                    {product.productHostStatus}{product.productHost && <> · {new URL(product.productHost).hostname}</>}
                   </p>
                   <Link className="button button--primary" to={product.docsPath}>
-                    Open documentation
+                    Open {product.shortName} guide
                   </Link>
                 </article>
               ))}

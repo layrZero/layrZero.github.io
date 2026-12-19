@@ -22,11 +22,28 @@ const sidebars: SidebarsConfig = {
     'products/README',
     {
       type: 'category',
+      label: 'Registered RA',
+      link: {type: 'doc', id: 'products/registered-ra/README'},
+      items: [
+        'products/registered-ra/setup',
+        'products/registered-ra/market-data',
+        'products/registered-ra/channels',
+        'products/registered-ra/signals',
+        'products/registered-ra/sources',
+        'products/registered-ra/team',
+        'products/registered-ra/history',
+        'products/registered-ra/earnings',
+        'products/registered-ra/help',
+      ],
+    },
+    {
+      type: 'category',
       label: 'Vyapar Sanket',
       link: {type: 'doc', id: 'products/vyapar-sanket/README'},
       items: [
         'products/vyapar-sanket/find-a-research-analyst',
         'products/vyapar-sanket/subscribe-to-a-research-channel',
+        'products/vyapar-sanket/ra-subscriptions',
       ],
     },
     {
@@ -45,6 +62,7 @@ const sidebars: SidebarsConfig = {
         },
         'products/imc/python-sdk',
         'products/imc/usage-and-billing',
+        'products/imc/ra-execution',
         'products/imc/releases/protected-order-release',
         {
           type: 'category',

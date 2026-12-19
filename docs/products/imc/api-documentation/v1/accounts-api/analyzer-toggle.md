@@ -1,5 +1,9 @@
 # Analyzer Toggle
 
+**Usage.** Metered request. An accepted top-level call can consume one unit. A broker read can count even if the broker later fails.
+
+See [authorization, usage and retry rules](../execution-and-usage.md).
+
 ## POST `/api/v1/analyzer/toggle`
 
 
@@ -68,6 +72,3 @@ Hosted URL   :  POST https://imc.layr0.org/api/v1/analyzer/toggle
 * The `total_logs` field shows the cumulative count of all analyzer mode operations
 * Rate limited to 10 requests per second per API key
 * **Important**: Always verify the current mode before executing trading operations to avoid unintended live trades
-
-
-
