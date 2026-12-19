@@ -55,6 +55,11 @@ export default function Home(): ReactNode {
                   <Link className="button button--primary" to={product.docsPath}>
                     Open {product.shortName} guide
                   </Link>
+                  {product.download && (
+                    <Link className="button button--outline button--primary margin-top--sm" href={product.download.url}>
+                      {product.download.label}
+                    </Link>
+                  )}
                 </article>
               ))}
             </div>

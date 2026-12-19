@@ -41,6 +41,7 @@ const sidebars: SidebarsConfig = {
       label: 'Vyapar Sanket',
       link: {type: 'doc', id: 'products/vyapar-sanket/README'},
       items: [
+        'products/vyapar-sanket/getting-started',
         'products/vyapar-sanket/find-a-research-analyst',
         'products/vyapar-sanket/subscribe-to-a-research-channel',
         'products/vyapar-sanket/ra-subscriptions',

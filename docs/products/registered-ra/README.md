@@ -14,6 +14,8 @@ These guides describe the 1.0.6 terminal and the partner subscription workflow i
 
 ## Choose your starting point
 
+[Open Layr0 Console Getting Started](https://layr0.org/console/getting-started) to look up the Windows installer for Registered RA (RA Log). Follow the [download and sign-in steps](./setup.md) to select the release for your edition.
+
 | Your role | First task | Next step |
 | --- | --- | --- |
 | Master admin | [Install and sign in](./setup.md) | [Connect IMC](./market-data.md) and [publish a strategy](./channels.md) |

@@ -12,7 +12,10 @@ Open **Signal history** and expand the original entry. Match the instrument, act
 
 ## Update without losing data
 
-Check the version in the sidebar, then open **Settings → Application updates → Check for updates**. If release details are pending, ask for the approved installer. Finish outstanding submissions and upgrade the same edition in place. After restart, check the partner, settings, private mappings and a recent history entry before resuming imports.
+1. The terminal checks automatically on startup and every 30 minutes while open when updates are configured for that edition.
+2. Open **Settings → Application updates** to see the installed version and progress. You can also select **Check for updates**. When it finds a newer release, the terminal downloads it and waits for the current send to finish before installing.
+3. If you see **Release details pending**, check [Getting Started](./setup.md#download-registered-ra-for-windows) or ask your Layr0 contact for the approved installer. For a manual upgrade, finish outstanding submissions and install the same edition in place.
+4. After restart, check the version in the sidebar, then verify your partner name, settings, mappings and a recent history entry before resuming imports.
 
 ## Remove or reinstall
 

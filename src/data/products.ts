@@ -8,6 +8,7 @@ export type ProductDocsEntry = {
   docsPath: string;
   productHost?: string;
   productHostStatus: string;
+  download?: {label: string; url: string};
 
   description: string;
 };
@@ -32,6 +33,10 @@ export const products: ProductDocsEntry[] = [
     docsPath: '/docs/products/vyapar-sanket',
     productHost: 'https://vyaparsanket.layr0.org',
     productHostStatus: 'Android app',
+    download: {
+      label: 'Get it on Google Play',
+      url: 'https://play.google.com/store/apps/details?id=app.sales4radii.indiancrossTrader',
+    },
     description: 'Find research channels and manage Research360 and partner topics in the Vyapar Sanket Android app.',
   },
   {
@@ -41,6 +46,10 @@ export const products: ProductDocsEntry[] = [
     status: 'available',
     docsPath: '/docs/products/registered-ra',
     productHostStatus: 'Windows desktop',
+    download: {
+      label: 'Find the Windows installer',
+      url: 'https://layr0.org/console/getting-started',
+    },
     description: 'Set up an analyst terminal, publish strategies, review employee submissions and follow OPEN and CLOSE signals.',
   },
 ];
