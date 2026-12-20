@@ -47,3 +47,13 @@
   width: 100%;
   min-width: 460px;
 }
+
+/* Light code blocks and active breadcrumbs need more contrast on tinted panels.
+   Prism assigns token colours inline, so limit overrides to light code blocks. */
+[data-theme='light'] .breadcrumbs__item--active .breadcrumbs__link,
+[data-theme='light'] a code {
+  color: var(--ifm-color-primary-darker);
+}
+[data-theme='light'] pre .token.string { color: #ba1058 !important; }
+[data-theme='light'] pre .token.function { color: #b42639 !important; }
+[data-theme='light'] pre .token.boolean { color: #146b69 !important; }

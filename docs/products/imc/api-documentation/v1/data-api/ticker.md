@@ -1,3 +1,8 @@
+---
+title: "Ticker history | IMC API"
+description: "Use the symbol in the ticker URL and supply a date range without logging the authenticated query."
+---
+
 # Ticker
 
 **Usage.** Metered request. An accepted top-level call can consume one unit. A broker read can count even if the broker later fails.

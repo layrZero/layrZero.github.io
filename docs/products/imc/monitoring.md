@@ -7,3 +7,5 @@ security events, and Action Center approvals.
 Use these views to diagnose request delivery and broker responses. Monitoring
 data does not expand the production broker allowlist; production registration
 remains limited to Dhan, Upstox, Zerodha and FYERS.
+
+For a worked example of a slow request, see [how to read trading API latency](./latency.md).

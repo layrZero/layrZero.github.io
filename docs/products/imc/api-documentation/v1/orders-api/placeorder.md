@@ -1,3 +1,8 @@
+---
+title: "Place an order | IMC API"
+description: "Prepare an order in Analyze mode and retain the broker order ID for status and fill checks."
+---
+
 # Placeorder
 
 **Usage.** Entry or modification. At most one usage unit per accepted parent request. A verified reduction follows the management rules. For an exposure increase on an RA license, send the published signal ID in `X-Layr0-Signal-Id`.

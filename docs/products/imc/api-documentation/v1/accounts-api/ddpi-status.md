@@ -1,3 +1,8 @@
+---
+title: "DDPI status | IMC API"
+description: "Inspect delivery authorisation status and distinguish unavailable information from confirmed permission."
+---
+
 # DDPI and unattended delivery authorization
 
 **Usage.** Metered request. An accepted top-level call can consume one unit. A broker read can count even if the broker later fails.

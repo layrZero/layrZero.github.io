@@ -1,3 +1,8 @@
+---
+title: "Contract expiry dates | IMC API"
+description: "Find the expiry dates available for a symbol before selecting an options contract."
+---
+
 # Expiry
 
 **Usage.** Metered request. An accepted top-level call can consume one unit. A broker read can count even if the broker later fails.

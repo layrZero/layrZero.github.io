@@ -1,3 +1,8 @@
+---
+title: "Market depth | IMC API"
+description: "Read available bid and ask levels for an instrument and handle missing depth data."
+---
+
 # Depth
 
 **Usage.** Metered request. An accepted top-level call can consume one unit. A broker read can count even if the broker later fails.

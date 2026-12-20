@@ -1,3 +1,8 @@
+---
+title: "Active brokers | IMC API"
+description: "Discover available broker connections and identify the context to use for a request."
+---
+
 # Broker discovery
 
 **Usage.** Unmetered request. This method does not consume an IMC usage unit.

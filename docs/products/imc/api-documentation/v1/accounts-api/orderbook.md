@@ -1,3 +1,8 @@
+---
+title: "Broker order book | IMC API"
+description: "Find open, rejected and completed requests and compare order IDs with individual status checks."
+---
+
 # Orderbook
 
 **Usage.** Metered request. An accepted top-level call can consume one unit. A broker read can count even if the broker later fails.

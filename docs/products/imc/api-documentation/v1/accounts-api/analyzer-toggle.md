@@ -1,3 +1,8 @@
+---
+title: "Switch Analyzer mode | IMC API"
+description: "Review the mode change request and retrieve a fresh snapshot before sending another operation."
+---
+
 # Analyzer Toggle
 
 **Usage.** Metered request. An accepted top-level call can consume one unit. A broker read can count even if the broker later fails.

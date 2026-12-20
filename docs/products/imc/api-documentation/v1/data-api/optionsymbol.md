@@ -1,3 +1,8 @@
+---
+title: "Option symbol lookup | IMC API"
+description: "Find an option symbol using the underlying, expiry and strike selection before requesting a quote."
+---
+
 # Option symbol
 
 **Usage.** Unmetered request. This method does not consume an IMC usage unit.

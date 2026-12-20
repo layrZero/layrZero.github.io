@@ -1,3 +1,8 @@
+---
+title: "Protected order recovery | IMC API"
+description: "Investigate an unresolved protected request using existing evidence before considering a retry."
+---
+
 # Recover protected order
 
 **Usage.** Management or reconciliation. No usage unit. Access still requires the applicable identity, mode and ownership checks.

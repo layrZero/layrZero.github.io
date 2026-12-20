@@ -1,3 +1,8 @@
+---
+title: "Split orders | IMC API"
+description: "Review child order quantities and reconcile each result with the requested total."
+---
+
 # SplitOrder
 
 **Usage.** Entry or modification. At most one usage unit per accepted parent request. A verified reduction follows the management rules. For an exposure increase on an RA license, send the published signal ID in `X-Layr0-Signal-Id`.

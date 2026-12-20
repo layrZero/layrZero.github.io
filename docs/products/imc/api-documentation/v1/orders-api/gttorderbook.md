@@ -1,3 +1,8 @@
+---
+title: "GTT order book | IMC API"
+description: "Inspect saved triggers before modifying or cancelling an existing GTT instruction."
+---
+
 # GTT order book
 
 **Usage.** Metered request. An accepted top-level call can consume one unit. A broker read can count even if the broker later fails.

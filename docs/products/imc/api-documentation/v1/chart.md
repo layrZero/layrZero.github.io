@@ -1,3 +1,8 @@
+---
+title: "Chart preferences | IMC API"
+description: "Read or save chart preferences using the GET and POST methods on the same path."
+---
+
 # Chart preferences
 
 **Usage.** Unmetered request. This method does not consume an IMC usage unit. This applies to both GET and POST.

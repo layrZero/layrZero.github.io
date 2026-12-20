@@ -1,3 +1,8 @@
+---
+title: "Broker holdings | IMC API"
+description: "Read the account’s holdings and inspect reported quantities separately from open positions."
+---
+
 # Holdings
 
 **Usage.** Metered request. An accepted top-level call can consume one unit. A broker read can count even if the broker later fails.

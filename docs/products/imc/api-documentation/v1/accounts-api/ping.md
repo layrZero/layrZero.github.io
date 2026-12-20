@@ -1,3 +1,8 @@
+---
+title: "API connectivity check | IMC API"
+description: "Check whether the selected IMC key has stored broker authentication before making further requests."
+---
+
 # Ping
 
 **Usage.** Unmetered request. This method does not consume an IMC usage unit.

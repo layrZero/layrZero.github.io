@@ -1,4 +1,6 @@
 ---
+title: "India Market Connector setup and API guides"
+description: "Set up a Trader Central licence, connect an Indian broker and explore the IMC Python SDK, REST API, WebSocket data and Analyzer diagnostics."
 slug: /products/imc
 ---
 
@@ -9,6 +11,13 @@ import ProductFlowExplainer from '@site/src/components/ProductFlowExplainer';
 Router-IMC is the Layr0 India Market Connector product. It connects a Layr0 Console product license, a licensed email login, one or more configured Indian broker accounts, and routed trade requests from supported automation sources.
 
 Router-IMC is one product inside the Layr0 company ecosystem. Layr0 Console controls product access and license generation; Router-IMC handles broker registration, broker session connection, API keys, routed execution, sandbox/analyzer workflows, semi-auto approvals, and account monitoring.
+
+## Choose a starting point
+
+- **New account**. [Open Trader Central](https://layr0.org/console/getting-started) and check licence access. Then [connect your broker](./connect-brokers/brokers/README.md).
+- **Python integration**. [Check the broker and execution mode](./python-sdk.md) before working with [funds](./api-documentation/v1/accounts-api/funds.md) or [holdings](./api-documentation/v1/accounts-api/holdings.md).
+- **Order investigation**. Compare the [order book](./api-documentation/v1/accounts-api/orderbook.md) with [trade records](./api-documentation/v1/accounts-api/tradebook.md). A submitted order can have several fills.
+- **Market data**. Start with [historical candles](./api-documentation/v1/data-api/history.md) or [WebSocket subscriptions](./api-documentation/v1/websockets.md).
 
 <ProductFlowExplainer />
 

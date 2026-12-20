@@ -1,3 +1,8 @@
+---
+title: "Inspect IMC requests with API Analyzer"
+description: "Diagnose invalid symbols, request fields and API responses. Learn how API Analyzer differs from simulated execution in Analyze mode."
+---
+
 # API Analyzer
 
 API Analyzer is the Router-IMC diagnostic surface for reviewing incoming API

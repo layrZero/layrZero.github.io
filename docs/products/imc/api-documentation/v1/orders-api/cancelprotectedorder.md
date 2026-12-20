@@ -1,3 +1,8 @@
+---
+title: "Cancel a protected order | IMC API"
+description: "Review the protected order identifiers and verify the resulting broker state."
+---
+
 # Cancel protected order
 
 **Usage.** Management or reconciliation. No usage unit. Access still requires the applicable identity, mode and ownership checks.

@@ -1,3 +1,8 @@
+---
+title: "Python SDK for Indian broker APIs"
+description: "Check the IMC session, read a price and estimate margin in Analyze mode. Follow Python examples that stop before placing an order."
+---
+
 # Python SDK
 
 Build a small program that checks the connection, reads a quote and estimates margin in Analyze mode. The program stops before placing an order. Each endpoint below also has its own Python example.

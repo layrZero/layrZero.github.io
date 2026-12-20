@@ -1,3 +1,8 @@
+---
+title: "Option chain | IMC API"
+description: "Request strikes for an underlying and expiry and read the call and put data returned."
+---
+
 # Option chain
 
 **Usage.** Unmetered request. This method does not consume an IMC usage unit.

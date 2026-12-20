@@ -1,3 +1,8 @@
+---
+title: "Instrument quotes | IMC API"
+description: "Read the last traded price for one symbol and handle missing quote fields before use."
+---
+
 # Quotes
 
 **Usage.** Metered request. An accepted top-level call can consume one unit. A broker read can count even if the broker later fails.

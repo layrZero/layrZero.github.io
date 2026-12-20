@@ -1,3 +1,8 @@
+---
+title: "Modify a GTT order | IMC API"
+description: "Review trigger values and the existing GTT identifier before submitting an amendment."
+---
+
 # Modify GTT order
 
 **Usage.** Entry or modification. At most one usage unit per accepted parent request. A verified reduction follows the management rules. For an exposure increase on an RA license, send the published signal ID in `X-Layr0-Signal-Id`.

@@ -1,3 +1,8 @@
+---
+title: "Strategy analytics | IMC API"
+description: "Read strategy results and check pagination and reporting limits before aggregating responses."
+---
+
 # Strategy analytics
 
 **Usage.** Metered request. An accepted top-level call can consume one unit. A broker read can count even if the broker later fails.

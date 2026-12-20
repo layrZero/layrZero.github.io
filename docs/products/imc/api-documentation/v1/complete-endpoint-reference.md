@@ -1,3 +1,8 @@
+---
+title: "IMC API v1 endpoint reference"
+description: "Find REST methods, paths, authentication, required inputs and optional fields for the India Market Connector API."
+---
+
 # Complete endpoint reference
 
 Source revision `c023e413453846484170025650aa6b7bbb9cab49`. The API inventory covers 52 registered operations on 51 paths. See [authorization and billing by method](./execution-and-usage.md). Deployed broker behavior requires separate verification.

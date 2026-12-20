@@ -1,3 +1,8 @@
+---
+title: "Protected order book | IMC API"
+description: "Locate protected order records and compare the current state with saved execution references."
+---
+
 # Protected order book
 
 **Usage.** Management or reconciliation. No usage unit. Access still requires the applicable identity, mode and ownership checks.

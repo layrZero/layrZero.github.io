@@ -1,3 +1,8 @@
+---
+title: "WebSocket market data with IMC"
+description: "Authenticate a market data stream and subscribe to prices, quotes or depth for one or more exchange symbols."
+---
+
 # WebSockets
 
 IMC exposes a WebSocket proxy for real-time market data.

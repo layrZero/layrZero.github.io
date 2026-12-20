@@ -1,3 +1,8 @@
+---
+title: "Multiple option orders | IMC API"
+description: "Prepare multiple option legs and verify each result separately when execution is incomplete."
+---
+
 # Options multi-order
 
 **Usage.** Entry or modification. At most one usage unit per accepted parent request. A verified reduction follows the management rules. For an exposure increase on an RA license, send the published signal ID in `X-Layr0-Signal-Id`.

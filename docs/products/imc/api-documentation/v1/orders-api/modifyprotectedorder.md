@@ -1,3 +1,8 @@
+---
+title: "Modify a protected order | IMC API"
+description: "Identify the protected order and review supported changes before reconciling the result."
+---
+
 # Modify protected order
 
 **Usage.** Management or reconciliation. No usage unit. Access still requires the applicable identity, mode and ownership checks.

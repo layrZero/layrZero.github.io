@@ -1,3 +1,8 @@
+---
+title: "Zerodha API setup for IMC"
+description: "Connect Zerodha to India Market Connector. Check the Kite Connect callback and user ID, complete authorisation and verify the broker session."
+---
+
 import YouTube from '@site/src/components/YouTube';
 
 # Zerodha
@@ -42,3 +47,8 @@ If login expires, start a new Kite login from IMC. Never enter a request token o
 <YouTube id="zOK8EYgVqRw" title="Zerodha broker setup in Router IMC" />
 
 [Watch on YouTube](https://www.youtube.com/watch?v=zOK8EYgVqRw). If the dashboard has changed, follow the current fields above.
+
+
+## Check the connection
+
+Open [IMC](https://imc.layr0.org/login) with your licensed account. Check the selected Zerodha session before trying the [read-only Python session check](../../python-sdk.md). If a different broker appears, stop and check which key you selected.

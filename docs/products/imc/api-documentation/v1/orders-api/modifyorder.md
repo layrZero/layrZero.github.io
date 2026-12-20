@@ -1,3 +1,8 @@
+---
+title: "Modify an order | IMC API"
+description: "Change a pending order using its broker ID and inspect its current status after the request."
+---
+
 # ModifyOrder
 
 **Usage.** Entry or modification. At most one usage unit per accepted parent request. A verified reduction follows the management rules. For an exposure increase on an RA license, send the published signal ID in `X-Layr0-Signal-Id`.

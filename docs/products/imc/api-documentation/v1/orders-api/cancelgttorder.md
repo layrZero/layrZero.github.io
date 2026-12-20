@@ -1,3 +1,8 @@
+---
+title: "Cancel a GTT order | IMC API"
+description: "Use the saved trigger identity and verify the result against the GTT order book."
+---
+
 # Cancel GTT order
 
 **Usage.** Management or reconciliation. No usage unit. Access still requires the applicable identity, mode and ownership checks.

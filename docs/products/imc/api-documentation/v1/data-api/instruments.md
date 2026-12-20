@@ -1,3 +1,8 @@
+---
+title: "Instrument catalogue | IMC API"
+description: "Look up the instruments available for an exchange before constructing market data requests."
+---
+
 # Instruments
 
 **Usage.** Unmetered request. This method does not consume an IMC usage unit.

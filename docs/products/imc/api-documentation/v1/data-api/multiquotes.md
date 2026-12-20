@@ -1,3 +1,8 @@
+---
+title: "Multiple instrument quotes | IMC API"
+description: "Request several prices together and match returned quotes to their exchange and symbol."
+---
+
 # Multiple quotes
 
 **Usage.** Unmetered request. This method does not consume an IMC usage unit.

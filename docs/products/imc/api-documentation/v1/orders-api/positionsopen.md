@@ -1,3 +1,8 @@
+---
+title: "Open positions | IMC API"
+description: "Check remaining exposure against the expected instrument and broker context after an order or close."
+---
+
 # PositionsOpen
 
 **Usage.** Management or reconciliation. No usage unit. Access still requires the applicable identity, mode and ownership checks.

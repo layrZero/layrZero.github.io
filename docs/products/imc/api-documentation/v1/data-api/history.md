@@ -1,3 +1,8 @@
+---
+title: "Historical market data | IMC API"
+description: "Request candles for an exchange, symbol and time range. Check the requested interval and returned dates."
+---
+
 # History
 
 **Usage.** Metered request. An accepted top-level call can consume one unit. A broker read can count even if the broker later fails.

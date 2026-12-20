@@ -1,3 +1,8 @@
+---
+title: "Supported intervals | IMC API"
+description: "Check available candle intervals before requesting historical data through the selected broker."
+---
+
 # Intervals
 
 **Usage.** Metered request. An accepted top-level call can consume one unit. A broker read can count even if the broker later fails.

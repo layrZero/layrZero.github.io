@@ -44,6 +44,11 @@ const config: Config = {
       '@docusaurus/plugin-client-redirects',
       {
         redirects: [
+          {from: '/docs/connect-brokers/brokers', to: '/docs/products/imc/connect-brokers/brokers'},
+          {from: '/docs/symbol-format', to: '/docs/products/imc/symbol-format'},
+          {from: '/docs/SUMMARY', to: '/docs/products/imc/SUMMARY'},
+          {from: '/docs/api-documentation/v1/api-collections', to: '/docs/products/imc/api-documentation/v1/api-collections'},
+          {from: '/docs/api-documentation/v1/order-constants', to: '/docs/products/imc/api-documentation/v1/orders-api/order-constants'},
           {from: ['/docs/connect-brokers/dhan', '/docs/connect-brokers/brokers/dhan'], to: '/docs/products/imc/connect-brokers/brokers/dhan'},
           {
             from: [

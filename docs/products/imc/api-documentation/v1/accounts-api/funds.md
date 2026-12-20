@@ -1,3 +1,8 @@
+---
+title: "Broker funds | IMC API"
+description: "Read available cash, collateral and margin figures from the selected broker. Preserve decimal precision."
+---
+
 # Funds
 
 **Usage.** Metered request. An accepted top-level call can consume one unit. A broker read can count even if the broker later fails.

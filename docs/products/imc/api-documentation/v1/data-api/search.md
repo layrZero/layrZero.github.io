@@ -1,3 +1,8 @@
+---
+title: "Instrument search | IMC API"
+description: "Find a trading symbol for a specific exchange and verify the match before requesting prices."
+---
+
 # Search
 
 **Usage.** Metered request. An accepted top-level call can consume one unit. A broker read can count even if the broker later fails.

@@ -1,3 +1,8 @@
+---
+title: "Upstox API setup for IMC"
+description: "Connect Upstox to India Market Connector. Check the redirect URL in Developer Apps, complete authorisation and verify the broker session."
+---
+
 import YouTube from '@site/src/components/YouTube';
 
 # Upstox
@@ -42,3 +47,8 @@ For a redirect error, check the scheme, spelling and trailing slash against the 
 <YouTube id="-tfhSbrqRQ0" title="Upstox broker setup in Router IMC" />
 
 [Watch on YouTube](https://www.youtube.com/watch?v=-tfhSbrqRQ0). If the dashboard has changed, follow the current fields above.
+
+
+## Check the connection
+
+Open [IMC](https://imc.layr0.org/login) with your licensed account. Check the selected Upstox session before trying the [read-only Python session check](../../python-sdk.md). If a different broker appears, stop and check which key you selected.

@@ -1,3 +1,8 @@
+---
+title: "FYERS API setup for IMC"
+description: "Connect FYERS to India Market Connector. Check the full App ID and trading permissions, complete authorisation and verify the broker session."
+---
+
 import YouTube from '@site/src/components/YouTube';
 
 # Fyers
@@ -42,3 +47,8 @@ If reads work but orders are refused, check trading app activation, permissions 
 <YouTube id="6AX6DnkHp4o" title="Fyers broker setup in Router IMC" />
 
 [Watch on YouTube](https://www.youtube.com/watch?v=6AX6DnkHp4o). If the dashboard has changed, follow the current fields above.
+
+
+## Check the connection
+
+Open [IMC](https://imc.layr0.org/login) with your licensed account. Check the selected FYERS session before trying the [read-only Python session check](../../python-sdk.md). If a different broker appears, stop and check which key you selected.

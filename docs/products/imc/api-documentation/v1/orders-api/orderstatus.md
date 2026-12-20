@@ -1,3 +1,8 @@
+---
+title: "Order status | IMC API"
+description: "Look up an existing broker order and investigate unresolved identity or fill evidence."
+---
+
 # OrderStatus
 
 **Usage.** Management or reconciliation. No usage unit. Access still requires the applicable identity, mode and ownership checks.

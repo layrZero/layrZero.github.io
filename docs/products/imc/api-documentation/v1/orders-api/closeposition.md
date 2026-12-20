@@ -1,3 +1,8 @@
+---
+title: "Close a position | IMC API"
+description: "Review position identity, mode and quantity before requesting a close. Confirm residual exposure afterwards."
+---
+
 # ClosePosition
 
 **Usage.** Management or reconciliation. No usage unit. Access still requires the applicable identity, mode and ownership checks.

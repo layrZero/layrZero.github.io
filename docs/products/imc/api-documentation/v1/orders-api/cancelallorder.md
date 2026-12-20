@@ -1,3 +1,8 @@
+---
+title: "Cancel open orders | IMC API"
+description: "Check the scope of a cancellation request and reconcile any orders that filled while it was pending."
+---
+
 # CancelAllOrder
 
 **Usage.** Management or reconciliation. No usage unit. Access still requires the applicable identity, mode and ownership checks.

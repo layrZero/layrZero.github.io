@@ -1,181 +1,54 @@
-# Latency
+---
+title: "Trading API latency and round-trip time in IMC"
+description: "Read the IMC Order Latency Monitor, compare client and server timings, and check order status after a slow response using a worked example."
+sidebar_label: Latency
+---
 
-## Understanding Latency and Roundtrip in Algo Trading
+# How to read trading API latency in IMC
 
-Latency and roundtrip time (RTT) are crucial concepts in algorithmic trading, especially for traders who aim to optimize their systems for better performance. However, understanding these concepts and their impact on trading strategies is crucial. Let’s break it down and discuss why latency matters, who should care about it, and how trading infrastructure plays a role in your long-term success.
+A trading system needs timely responses so it can tell whether an instruction is still relevant and whether a previous request is unresolved. A delayed acknowledgement can leave a client waiting even after the broker has accepted an order. Before retrying, check the original order.
 
-<img
-  src={require('@site/static/img/assets/Screenshot 2025-01-04 at 6.01.17 PM.png').default}
-/>
+## What is latency?
 
-### What Is Latency?
+Latency measures elapsed time between two events. To interpret a number, first identify where the clock started and stopped. A phone receiving an alert, IMC handling a request and a broker reporting a fill are three different measurements.
 
+In an authorised IMC session, open the **Order Latency Monitor** at `/logs/latency`. Select a recent row to inspect its breakdown. Compare rows for the same broker, request type and operating mode.
 
+| Displayed measurement | What the IMC timer covers |
+| --- | --- |
+| Broker API Call (`rtt_ms`) | The time spent inside the API handler. This can include application work and calls to a broker. |
+| Platform Processing (`overhead_ms`) | The time the monitoring wrapper spends reading the request and extracting the response. |
+| Total Latency (`total_latency_ms`) | The sum of the two measured intervals. The total excludes the trip between your client and IMC. |
 
-In trading, latency refers to the time it takes for your system to send an order to the broker’s server and for the broker to respond. It’s measured in milliseconds (ms) and directly affects the speed of order execution.\
+The dashboard also labels the total as **Total Confirmation Time**. Treat this value as a server measurement. A successful response alone does not establish that an exchange filled the order.
 
+## A worked example
 
-**For example:**
+Suppose a test client measures 240 ms from sending a request to receiving a response. These numbers are illustrative.
 
-• If your one-way latency is 50ms, your system takes 50ms to send the order to the broker’s server.
+| Interval | Time |
+| --- | ---: |
+| Read request | 3 ms |
+| Run API handler | 150 ms |
+| Extract response | 2 ms |
+| IMC total | 155 ms |
+| Client elapsed time | 240 ms |
 
-• Roundtrip time (RTT) includes the time for the broker to process the order and send a response back. If the RTT is 150ms, the one-way latency is around 75ms.
+The 85 ms difference can include client work, network transit, proxy delays and server work outside the timer. Dividing the handler's 150 ms by two would give 75 ms, but you cannot infer the outbound network delay from this trace. The handler may spend time processing the request and the return path can differ.
 
-<img
-  src={require('@site/static/img/assets/Screenshot 2025-01-04 at 6.04.05 PM.png').default}
-/>
+## What affects latency?
 
-### What Affects Latency?
+- **A slow client with a stable IMC total.** Compare the client connection, any intermediary service and the time spent waiting before the request left the client.
+- **A larger handler interval.** Compare similar requests and their responses. The measurement alone cannot separate broker processing, network transit and application work.
+- **A larger processing interval.** Check the size and format of the request and response. Use [API Analyzer](./api-analyzer.md) to inspect the request without sharing credentials.
+- **A missing row.** Check the source log and the selected time window. A missing entry alone cannot tell you whether an order reached the broker.
 
+## How to investigate a timeout
 
+1. Record the request time, timezone, operation and response status. Keep any order identifier private.
+2. If an order ID is available, follow the [order status guide](./api-documentation/v1/orders-api/orderstatus.md). Otherwise check the broker's order and trade history for the original instruction.
+3. Resolve pending or partial execution before considering a repeat request. Keep simulated tests separate from live broker results.
 
-Several factors contribute to the latency of an algo trading system:
+When comparing two setups, collect several observations for the same operation. Record both the median and the slowest requests alongside errors. Use existing traces or an offline fixture for the comparison. There is no need to send a live order to test a timer.
 
-**1. Proximity to Exchange Servers**
-
-Physical distance plays a significant role. Servers located closer to the exchange experience lower latency due to shorter data transmission distances. For example, hosting a server in Mumbai for Indian markets can reduce latency significantly compared to running the system from Bangalore.
-
-**2. Broker Latency**
-
-This is the time taken by the broker’s infrastructure to process your order and respond. Broker latencies typically range between 30-80ms but can vary depending on the broker’s technology stack and load.
-
-**3. Network Latency**
-
-The quality of your internet connection and the routing of data packets can add delays. For example, a direct connection between your system and the broker’s server will be faster than one routed through intermediate servers.
-
-**4. Application Processing**
-
-The framework or technology stack you use to build your trading application also contributes. Flask, for instance, is moderately fast, while FastAPI can handle more concurrent requests and may reduce processing time slightly.
-
-**5. Use of Tools like Ngrok**
-
-Tools like ngrok add significant latency because they route your data through external servers before reaching the destination. This can increase RTT to 500-700ms, making it unsuitable for low-latency strategies but fine for development, testing, and latency-insensitive trading systems.
-
-<img
-  src={require('@site/static/img/assets/Screenshot 2025-01-04 at 6.08.52 PM.png').default}
-/>
-
-### Why Latency Matters in Algo Trading
-
-
-
-The importance of latency depends on the type of trading strategy you are running:
-
-
-
-**1. High-Frequency Trading (HFT):**
-
-
-
-In HFT, latency is everything. These strategies involve executing thousands of trades in milliseconds to capture small price movements. A difference of even a few microseconds can mean losing out on profitable opportunities to faster competitors.
-
-
-
-**2. Medium-Frequency Trading (MFT) and Low-Frequency Trading (LFT):**
-
-
-
-For MFT or LFT strategies, latency is far less critical. These strategies execute trades over longer timeframes—seconds, minutes, or even hours. A difference of 100-200ms typically has no significant impact on performance. Most retail traders and algo developers fall into this category, so there’s no need to obsess over ultra-low latency.
-
-
-
-**3. Scalping and Arbitrage Strategies:**\
-
-
-While not as latency-sensitive as HFT, these strategies do benefit from reasonably low latency (e.g., under 200ms). Delays in execution can erode the narrow profit margins these strategies rely on.
-
-
-
-### **Real-World Test Results: Vultr Mumbai Server**
-
-
-
-To demonstrate the impact of server proximity, let’s compare two setups:
-
-**1. Vultr Mumbai Data Center (2 cores, 4GB RAM)**
-
-• Average Roundtrip Time (RTT): \~144ms
-
-• Latency (One-Way): \~72ms
-
-<img
-  src={require('@site/static/img/assets/image (14).png').default}
-/>
-
-**2. Local Machine in Bangalore**
-
-• RTT: \~166-222ms
-
-• Latency (One-Way): \~83-111ms
-
-
-
-The Mumbai server, being closer to the exchange, has significantly lower latency than the Bangalore setup. This shows how proximity to the exchange can reduce latency and improve execution speed.
-
-<img
-  src={require('@site/static/img/assets/image (13).png').default}
-/>
-
-\
-
-
-This includes:
-
-&#x31;**. Broker Latency**: Typically broker-dependent; verify with the connected production broker.
-
-&#x32;**. Network Delay**: Approximately 50-70ms due to the distance from Bangalore to Mumbai.
-
-**3. Processing Overheads**: Another 30-50ms for application and server processing.\
-
-
-These values are normal and expected for algo trading systems operating from a non-co-located setup.\
-
-
-**Why Trading Infrastructure Matters in the Long Run**\
-
-
-While latency may not seem critical for most retail or MFT strategies, investing in a solid trading infrastructure pays off over time. Here’s why:
-
-**1. Reliability:**
-
-Downtime during volatile market conditions can be costly. A robust infrastructure ensures consistent uptime and smooth execution.
-
-**2. Scalability:**
-
-As your strategies grow in complexity or volume, your infrastructure should be able to handle the load without slowing down.
-
-**3. Reducing Slippage:**
-
-Even for MFT strategies, lower latency helps reduce slippage, which can add up over time and affect overall profitability.
-
-
-
-### When to Ignore Latency
-
-
-
-Latency isn’t always the most critical factor. For most retail traders running MFT or LFT strategies, the focus should be on:
-
-• Robust strategy logic
-
-• Execution reliability
-
-• Minimizing errors and downtime
-
-
-
-In these cases, the difference between 100ms and 200ms latency will have a negligible impact on performance.
-
-### Takeaways for Budding Algo Traders
-
-**1. Latency isn’t everything**: For MFT or LFT strategies, focus on building reliable, consistent systems. Latency only becomes critical for HFT or scalping/arbitrage strategies.
-
-**2. Route location matters:** For hosted Router-IMC usage, latency depends on the hosted product route, the broker API path, and the automation source that sends the request.
-
-**3. Avoid unnecessary webhook hops**: For latency-sensitive strategies, send TradingView, Chartink, SDK, or API requests directly to the hosted Router-IMC endpoint whenever possible.
-
-**4. Plan for growth**: Investing in scalable infrastructure ensures your system can handle increased complexity or volume as you evolve.\
-
-
-In conclusion, while latency matters for specific strategies, most traders should prioritize strategy robustness, execution consistency, and scalability over chasing the lowest possible latency. A solid understanding of latency and infrastructure will prepare you for success in both the short and long term.
-
+For the next step, review [how IMC handles order execution](https://imc.layr0.org/order-execution-api) or [choose a broker setup guide](https://imc.layr0.org/brokers).

@@ -1,3 +1,8 @@
+---
+title: "Cancel an order | IMC API"
+description: "Request cancellation by order ID and check remaining quantity and fills in the same account."
+---
+
 # CancelOrder
 
 **Usage.** Management or reconciliation. No usage unit. Access still requires the applicable identity, mode and ownership checks.

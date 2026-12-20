@@ -1,3 +1,8 @@
+---
+title: "Margin estimates | IMC API"
+description: "Estimate a basket’s margin requirement and handle unavailable values before preparing an order."
+---
+
 # Margin calculator
 
 **Usage.** Unmetered request. This method does not consume an IMC usage unit.

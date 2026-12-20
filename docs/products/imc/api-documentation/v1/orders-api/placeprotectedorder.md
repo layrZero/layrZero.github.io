@@ -1,3 +1,8 @@
+---
+title: "Place a protected order | IMC API"
+description: "Check broker support and protection parameters and retain the references needed for recovery."
+---
+
 # Place protected order
 
 **Usage.** Entry or modification. At most one usage unit per accepted parent request. A verified reduction follows the management rules. For an exposure increase on an RA license, send the published signal ID in `X-Layr0-Signal-Id`.

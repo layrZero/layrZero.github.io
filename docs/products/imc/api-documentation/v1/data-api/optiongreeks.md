@@ -1,3 +1,8 @@
+---
+title: "Option Greeks | IMC API"
+description: "Inspect model inputs and sensitivity estimates for an option contract with the Python example."
+---
+
 # Option Greeks
 
 **Usage.** Unmetered request. This method does not consume an IMC usage unit.

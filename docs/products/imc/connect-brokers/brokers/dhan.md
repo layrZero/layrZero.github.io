@@ -1,3 +1,8 @@
+---
+title: "Dhan API setup for IMC"
+description: "Connect Dhan to India Market Connector. Check DhanHQ consent login and Client ID, complete authorisation and verify the broker session."
+---
+
 # Dhan
 
 ## 1. Start in Layr0 Console
@@ -41,3 +46,8 @@ If consent fails, check the Client ID and App ID belong to the same account. Ent
 New centralized GTT and protected entries use [Super Orders](../../api-documentation/v1/orders-api/dhan-super-orders.md). Provide explicit Super entry intent plus TP/SL; old exit-only Dhan placement is rejected. New Forever placement is disabled; existing Forever records retain their own system identity. CNC/MTF delivery needs fresh confirmed authorization. Cancellation is not a closing sell, and a triggered exit is not a guaranteed fill.
 
 Use [protected book v2](../../api-documentation/v1/orders-api/protected-orders.md) for non-billable execution reconciliation. Missing broker history/linkage remains unknown. Stored Super exposure can block mode changes even when a day-scoped broker book no longer lists it.
+
+
+## Check the connection
+
+Open [IMC](https://imc.layr0.org/login) with your licensed account. Check the selected Dhan session before trying the [read-only Python session check](../../python-sdk.md). If a different broker appears, stop and check which key you selected.

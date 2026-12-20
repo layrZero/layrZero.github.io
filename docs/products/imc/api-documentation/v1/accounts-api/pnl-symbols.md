@@ -1,3 +1,8 @@
+---
+title: "Profit and loss by symbol | IMC API"
+description: "Inspect results by instrument and check the scope of the returned profit and loss data."
+---
+
 # P&L by symbol
 
 **Usage.** Unmetered request. This method does not consume an IMC usage unit.

@@ -1,3 +1,8 @@
+---
+title: "Synthetic futures | IMC API"
+description: "Request a synthetic futures value and inspect the underlying and expiry inputs."
+---
+
 # Synthetic future
 
 **Usage.** Unmetered request. This method does not consume an IMC usage unit.

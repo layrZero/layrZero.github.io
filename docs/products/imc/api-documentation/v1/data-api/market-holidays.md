@@ -1,3 +1,8 @@
+---
+title: "Market holidays | IMC API"
+description: "Check the exchange holiday calendar when interpreting gaps in market data."
+---
+
 # Market holidays
 
 **Usage.** Unmetered request. This method does not consume an IMC usage unit.

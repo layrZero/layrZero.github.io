@@ -1,3 +1,8 @@
+---
+title: "Trading hours | IMC API"
+description: "Retrieve exchange session times for a date and check when a market data feed should be active."
+---
+
 # Market timings
 
 **Usage.** Unmetered request. This method does not consume an IMC usage unit.
